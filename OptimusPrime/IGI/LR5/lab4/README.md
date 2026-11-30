@@ -1,9 +1,5 @@
 # lab4 — тестирование OptimusPrime (IGI/LR5)
 
-Каталог содержит только артефакты тестирования. Код приложения и рабочая
-`db.sqlite3` не изменялись: API/security-проверки работают с копией
-`lab4/db/api_test.sqlite3` через `lab4/settings_test.py`.
-
 ## Структура
 
 ```
@@ -40,8 +36,6 @@ lab4/
   `~/.cache/ms-playwright/webkit-2388/minibrowser-wpe/lib`. Поэтому для WebKit
   нужен `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1`.
 
-> В venv у `venv/bin/pip` устаревший shebang. Используйте
-> `venv/bin/python -m pip ...`, а не `venv/bin/pip`.
 
 ## Запуск
 
