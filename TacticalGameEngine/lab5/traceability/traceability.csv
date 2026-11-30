@@ -1,0 +1,74 @@
+id,category,requirement,test_cases,tc_status,defects,max_severity,failed_tc_count,risk_score,lab5_work,lab5_kind,coverage,notes
+BR-01,BR,"Единое приложение: редактирование сценария, размещение юнитов, сохранение/загрузка JSON и запуск пошагового runtime.",,,,,0,0,,indirect,INDIRECT,"via FR-ED-01/FR-SER-05/FR-RT-01; parent: FR-ED-01, FR-SER-05, FR-RT-01"
+BR-02,BR,"Отказ от GPU, оконной подсистемы и СУБД; данные хранятся в переносимом JSON.",,,,,0,0,,indirect,INDIRECT,"via FR-SER-03/NFR-ARCH-01; parent: FR-SER-03, NFR-ARCH-01"
+BR-03,BR,"Цели MVP: G1 — создание карты, юнитов и предметов; G2 — валидация ввода; G3 — сохранение без потери данных; G4 — пошаговый просмотр с HUD; G5 — безопасный выход.",,,,,0,0,,indirect,INDIRECT,"via FR-ED-08/FR-UNI-03/FR-SER-05/FR-RT-02/FR-ST-02; parent: FR-ED-08, FR-UNI-03, FR-SER-05, FR-RT-02, FR-ST-02"
+BR-04,BR,Локальный однопользовательский режим без авторизации и сети; основная роль — разработчик/дизайнер сценария.,,,,,0,0,,indirect,INDIRECT,via FR-ST-03 (single local process); parent: FR-ST-03
+BR-05,BR,"Критерии успеха: за сеанс создать карту, ≥2 юнитов и предмет; сохранить и загрузить проект с сохранением ID, координат и инвентаря; ошибки ввода не роняют приложение; runtime показывает карту; выход ≤1 с с кодом 0; сборка по README на Linux.",,,,,0,0,,indirect,INDIRECT,"via FR-SER-05/FR-RT-02/FR-ST-02/NFR-PERF-01; parent: FR-SER-05, FR-RT-02, FR-ST-02, NFR-PERF-01"
+BR-06,BR,"Границы MVP: одна карта без тайлов/рельефа; без боя, ИИ, pathfinding, сети, нескольких проектов и undo/redo.",,,,,0,0,,indirect,INDIRECT,"via FR-MAP-01/FR-ED-01 (single map, no combat); parent: FR-MAP-01, FR-ED-01"
+BR-07,BR,"Ограничения: C++20, FTXUI, nlohmann/json, stduuid, CMake; терминал ≥80×24; сеть нужна только для FetchContent; целевые платформы — Linux, macOS, Windows.",,,,,0,0,,indirect,INDIRECT,"via NFR-ARCH-01/NFR-MAINT-01; parent: NFR-ARCH-01, NFR-MAINT-01"
+UR-01,UR,Создать юнита с выбранным типом и именем.,,,,,0,0,,indirect,INDIRECT,"via FR-ED-08, TC-UNI-01; parent: FR-ED-08"
+UR-02,UR,Создать предмет с выбранным типом и именем.,,,,,0,0,,indirect,INDIRECT,"via FR-ED-09, TC-UNI-02; parent: FR-ED-09"
+UR-03,UR,Изменить размер карты с проверкой ввода.,,,,,0,0,,indirect,INDIRECT,"via FR-MAP-02, TC-MAP-01/02; parent: FR-MAP-02"
+UR-04,UR,Разместить юнита по координатам с валидацией.,,,,,0,0,,indirect,INDIRECT,"via FR-UNI-03, TC-UNI-03/04; parent: FR-UNI-03"
+UR-05,UR,Выдать предмет юниту в инвентарь.,,,,,0,0,,indirect,INDIRECT,"via FR-INV-01/02, TC-INV-01/02/03; parent: FR-INV-01, FR-INV-02"
+UR-06,UR,Сохранить проект в JSON.,,,,,0,0,,indirect,INDIRECT,"via FR-SER-01..04, TC-SER-01..04; parent: FR-SER-01, FR-SER-02, FR-SER-03, FR-SER-04"
+UR-07,UR,Загрузить проект из JSON.,,,,,0,0,,indirect,INDIRECT,"via FR-SER-05..08, TC-SER-05..08; parent: FR-SER-05, FR-SER-06, FR-SER-07, FR-SER-08"
+UR-08,UR,Запустить пошаговую симуляцию и увидеть карту/юнитов.,,,,,0,0,,indirect,INDIRECT,"via FR-RT-01..05, TC-RT-01..05; parent: FR-RT-01, FR-RT-02, FR-RT-03, FR-RT-04, FR-RT-05"
+UR-09,UR,"Безопасно выйти из приложения, не потеряв данные и не сломав терминал.",,,,,0,0,,indirect,INDIRECT,"via FR-ST-02/04, TC-ST-01/02; parent: FR-ST-02, FR-ST-04"
+FR-ED-01,FR,"Девять действий в стабильном порядке: Create Unit, Create Item, Resize Map, Place Unit, Give Item to Unit, Save, Load, Run Simulation, Exit; подписи однозначны.",TC-APP-01,TC-APP-01:PASS,,,0,0,,none,DIRECT-TC,
+FR-ED-02,FR,"Навигация `↑`/`↓`, активация `Enter`, выбранный пункт подсвечен.",TC-APP-01,TC-APP-01:PASS,,,0,0,,none,DIRECT-TC,
+FR-ED-03,FR,`Esc` в главном меню отменяет меню без выполнения действия; выход — только явный `Exit App` с подтверждением.,TC-APP-02,TC-APP-02:FAIL,"ISSUE-001, ISSUE-006",Critical,1,8,,none,DIRECT-TC,
+FR-ED-04,FR,"Текстовые поля принимают все печатные символы, включая `q`/`Q`; отмена — `Esc`, кнопка или модификатор.",TC-APP-03,TC-APP-03:FAIL,ISSUE-005,High,1,4,,none,DIRECT-TC,
+FR-ED-05,FR,"Имена юнитов и предметов: trim, минимум один непробельный символ, максимум 64; ошибка видна в диалоге, проект не меняется.",TC-APP-04,TC-APP-04:FAIL,ISSUE-010,Medium,1,3,,none,DIRECT-TC,
+FR-ED-06,FR,Отмена любого диалога оставляет проект без изменений и пишет `INFO`.,TC-APP-05,TC-APP-05:PASS,,,0,0,,none,DIRECT-TC,
+FR-ED-07,FR,Каталоги типов: начальные `ENEMY`/`FRIEND` и `WEAPON`/`POTION`; добавление типа через UI; типы сохраняются и загружаются.,TC-APP-06,TC-APP-06:FAIL,"ISSUE-008, ISSUE-013",High,1,5,,none,DIRECT-TC,
+FR-ED-08,FR,"Создание юнита добавляет ровно один `Unit` с новым UUID, типом и именем в `unit_pool_`, не меняя карту и мир.",TC-UNI-01,TC-UNI-01:PASS,,,0,0,,none,DIRECT-TC,
+FR-ED-09,FR,"Создание предмета добавляет ровно один `Item` с новым UUID, типом и именем в `item_pool_`, не меняя инвентари.",TC-UNI-02,TC-UNI-02:PASS,,,0,0,,none,DIRECT-TC,
+FR-MAP-01,FR,Диалог resize показывает имя и текущие размеры; стартовый проект — карта `10×10` с именем `Deafult Map`.,TC-APP-01,TC-APP-01:PASS,,,0,0,,none,DIRECT-TC,
+FR-MAP-02,FR,"Ширина и высота — целые `1..200`, строгий разбор без хвоста и переполнения; при ошибке сообщение, диалог открыт, карта не меняется.","TC-MAP-01, TC-MAP-02","TC-MAP-01:PASS, TC-MAP-02:FAIL",ISSUE-003,High,1,4,,none,DIRECT-TC,
+FR-MAP-03,FR,"Resize сохраняет имя и, желательно, `id`; юниты за новыми границами отклоняются или возвращаются в пул после подтверждения; «невидимых» юнитов нет; новый размер сразу используется рендером.",TC-MAP-03,TC-MAP-03:FAIL,ISSUE-004,High,1,4,,none,DIRECT-TC,
+FR-UNI-01,FR,"`Unit` имеет уникальный UUID, непустые имя и тип, опциональную позицию и инвентарь; находится ровно в одном наборе — пул или мир.","TC-APP-04, TC-UNI-01, TC-UNI-08","TC-APP-04:FAIL, TC-UNI-01:PASS, TC-UNI-08:PASS",ISSUE-010,Medium,1,3,,none,DIRECT-TC,
+FR-UNI-02,FR,Размещение требует непустой пул и явный выбор юнита; при пустом пуле — предупреждение.,TC-UNI-06,TC-UNI-06:PASS,,,0,0,,none,DIRECT-TC,
+FR-UNI-03,FR,"Координаты — целые `1..W`, `1..H`, строгий разбор; при ошибке сообщение, диалог открыт, юнит остается в пуле.","TC-UNI-03, TC-UNI-04","TC-UNI-03:PASS, TC-UNI-04:FAIL",ISSUE-003,High,1,4,,none,DIRECT-TC,
+FR-UNI-04,FR,"`(1,1)` — верхняя левая клетка, `(W,H)` — нижняя правая; переход между 1-based UI и 0-based рендером явный и покрыт тестом.",TC-UNI-07,TC-UNI-07:FAIL,ISSUE-002,High,1,4,,none,DIRECT-TC,
+FR-UNI-05,FR,В клетке не более одного юнита; размещение в занятую клетку отклоняется с сообщением.,TC-UNI-05,TC-UNI-05:PASS,,,0,0,,none,DIRECT-TC,
+FR-UNI-06,FR,"Успешное размещение атомарно: `setPosition`, перенос из пула в мир, удаление из пула ровно одного экземпляра, `INFO` с координатами.",TC-UNI-03,TC-UNI-03:PASS,,,0,0,,none,DIRECT-TC,
+FR-INV-01,FR,Выдача требует непустой пул предметов и получателя; список юнитов включает пул и мир; при пустых наборах — предупреждение.,"TC-INV-02, TC-INV-03","TC-INV-02:FAIL, TC-INV-03:PASS",ISSUE-011,Medium,1,3,,none,DIRECT-TC,
+FR-INV-02,FR,"Передача атомарна: предмет удаляется из пула и ровно один раз добавляется в инвентарь с сохранением UUID, имени и типа.",TC-INV-01,TC-INV-01:PASS,,,0,0,,none,DIRECT-TC,
+FR-INV-03,FR,Нет жесткого лимита инвентаря; 100 предметов сохраняют состав и порядок.,TC-INV-04,TC-INV-04:PASS,,,0,0,,none,DIRECT-TC,
+FR-INV-04,FR,"Инвентарь сохраняется и восстанавливается полностью: количество, порядок, UUID, имя, тип.","TC-INV-01, TC-INV-04","TC-INV-01:PASS, TC-INV-04:PASS",ISSUE-008,High,0,3,,none,DIRECT-TC,
+FR-SER-01,FR,Диалог сохранения: перезапись существующих `.json` или новый файл; имя без расширения получает `.json`; пустое имя отклоняется с ошибкой.,TC-SER-02,TC-SER-02:FAIL,ISSUE-014,Low,1,2,,none,DIRECT-TC,
+FR-SER-02,FR,"Имя файла sanitize: запрещены `/`, `\`, абсолютные пути, `..`; итоговый путь остается внутри `saves/`.",TC-SER-04,TC-SER-04:FAIL,ISSUE-009,High,1,4,,none,DIRECT-TC,
+FR-SER-03,FR,"Сохранение пишет полную модель: имя проекта, карту (`id`, имя, ширина, высота), каталоги, пулы, мир, позиции, инвентари, UUID; пустые коллекции — пустые массивы.","TC-SER-01, TC-SER-07","TC-SER-01:PASS, TC-SER-07:FAIL",ISSUE-008,High,1,4,,none,DIRECT-TC,
+FR-SER-04,FR,Сохранение атомарно: временный файл и замена; при ошибке старый файл валиден; успех логируется только после замены; ошибка видна.,TC-SER-03,TC-SER-03:FAIL,ISSUE-007,High,1,4,,none,DIRECT-TC,
+FR-SER-05,FR,"Любой сохраненный проект, включая пустой, загружается без исключений и восстанавливает эквивалентную модель; round-trip сохраняет количество и идентичность.","TC-SER-05, TC-SER-07","TC-SER-05:FAIL, TC-SER-07:FAIL",ISSUE-008,High,2,5,,none,DIRECT-TC,
+FR-SER-06,FR,"Диалог загрузки показывает `.json` из `saves/`; при отсутствии файлов — сообщение; отмена не меняет проект; некорректный JSON — видимая ошибка, проект сохраняется.",TC-SER-06,TC-SER-06:PASS,,,0,0,,none,DIRECT-TC,
+FR-SER-07,FR,"Загрузка восстанавливает `map.id`, UUID предметов пула и мира, позиции, инвентари, каталоги типов и `items_in_world`; дубликаты UUID недопустимы; `schema_version` и понятная ошибка версии.",TC-SER-05,TC-SER-05:FAIL,ISSUE-008,High,1,4,,none,DIRECT-TC,
+FR-SER-08,FR,"Успешная загрузка заменяет `EditorState`, оставляет `Editor` и логирует; старые сущности не остаются в памяти/UI.",TC-SER-08,TC-SER-08:PASS,,,0,0,,none,DIRECT-TC,
+FR-RT-01,FR,"`Run Simulation` выполняет `Editor → Runtime`, создает `GameEngine` ровно один раз и запускает.",TC-RT-01,TC-RT-01:PASS,,,0,0,,none,DIRECT-TC,
+FR-RT-02,FR,"Runtime показывает карту `W×H`, юнитов в корректных клетках, HUD с именем/типом/координатами и сообщение при отсутствии юнитов.","TC-UNI-07, TC-RT-01, TC-RT-02","TC-UNI-07:FAIL, TC-RT-01:PASS, TC-RT-02:FAIL",ISSUE-002,High,2,5,,none,DIRECT-TC,
+FR-RT-03,FR,"`Enter` выполняет ровно один детерминированный шаг, увеличивает и показывает номер хода; автоматических обновлений нет.",TC-RT-03,TC-RT-03:FAIL,ISSUE-012,Medium,1,3,,none,DIRECT-TC,
+FR-RT-04,FR,"`q`/`Q` в runtime возвращает `Runtime → Editor` с сохранением проекта, освобождением движка и `INFO`.",TC-RT-04,TC-RT-04:PASS,,,0,0,,none,DIRECT-TC,
+FR-RT-05,FR,Завершение презентера/движка гарантирует возврат в `Editor`; зависание в `Runtime` недопустимо.,TC-RT-05,TC-RT-05:PASS,,,0,0,,none,DIRECT-TC,
+FR-ST-01,FR,"Ровно три состояния — `Editor`, `Runtime`, `Exit`; допустимы `Editor→Runtime`, `Runtime→Editor`, `Editor→Exit`; недопустимые игнорируются с логом.",TC-ST-02,TC-ST-02:FAIL,ISSUE-001,Critical,1,5,,none,DIRECT-TC,
+FR-ST-02,FR,"`Exit App` освобождает проект и ресурсы, пишет финальный `INFO`, ставит `Exit`, завершает цикл и возвращает `0` ≤1 с; терминал восстановлен.",TC-ST-01,TC-ST-01:FAIL,ISSUE-001,Critical,1,5,,none,DIRECT-TC,
+FR-ST-03,FR,"При старте создаются `saves/`, логгер, проект `project_moon` `10×10` и меню; запуск завершается в `Editor` без исключений.",TC-APP-01,TC-APP-01:PASS,,,0,0,,none,DIRECT-TC,
+FR-ST-04,FR,"`StateManager::update()` не допускает busy-loop: состояние рисует UI, выполняет переход или завершает приложение.","TC-ST-01, TC-ST-02","TC-ST-01:FAIL, TC-ST-02:FAIL",ISSUE-001,Critical,2,6,,none,DIRECT-TC,
+FR-LOG-01,FR,Все значимые действия и ошибки пишутся в `logs/app.log` в формате `[YYYY-MM-DD HH:MM:SS] [LEVEL] message` с дозаписью.,TC-LOG-01,TC-LOG-01:PASS,,,0,0,,none,DIRECT-TC,
+FR-LOG-02,FR,`INFO` только в файл; `WARN`/`ERROR` дополнительно показываются модальным окном и не теряются.,TC-LOG-01,TC-LOG-01:PASS,,,0,0,,none,DIRECT-TC,
+FR-LOG-03,FR,"Логирование из активного TUI-экрана не создает вложенный `ScreenInteractive`, не ломает отрисовку и ввод; ошибки записи не роняют приложение.",TC-LOG-02,TC-LOG-02:FAIL,ISSUE-015,Low,1,2,,none,DIRECT-TC,
+NFR-PERF-01,NFR,Производительность: Старт до меню ≤2 с.,,,,,0,0,"LT-LOAD-01, LT-LOAD-02",direct,DIRECT-LAB5,startup metric in every stage
+NFR-PERF-02,NFR,Производительность: Отклик ≤100 мс для карты `100×100` и 200 юнитов.,,,,,0,0,"LT-LOAD-01, LT-LOAD-02, LT-LOAD-03",direct,DIRECT-LAB5,per-operation p50/p95/p99
+NFR-PERF-03,NFR,"Производительность: Runtime `100×100`/500 юнитов: ≤200 мс на кадр, ≤256 МБ RSS; без O(W·H·U).",,,,,0,0,LT-LOAD-05,direct,DIRECT-LAB5,"500-unit probe, frame time and RSS"
+NFR-ARCH-01,NFR,"Архитектура: `engine_core` не включает и не линкует FTXUI, JSON, `std::filesystem`.",,,,,0,0,LT-STAT-02,direct,DIRECT-LAB5,include/link inspection in static analysis
+NFR-ARCH-02,NFR,Архитектура: Зависимости направлены внутрь; композиция только в `main`.,,,,,0,0,LT-STAT-02,direct,DIRECT-LAB5,dependency-direction inspection
+NFR-MAINT-01,NFR,Сопровождаемость: Сборка с `-Wall -Wextra`; нет мертвых заглушек и опечаток в API.,,,,,0,0,"LT-STAT-01, LT-STAT-02",direct,DIRECT-LAB5,compiler warnings and clang-tidy
+NFR-REL-01,NFR,"Надежность: Некорректный ввод, malformed JSON и ошибки доступа не приводят к падению.",,,,,0,0,LT-SESS-01,direct,DIRECT-LAB5,"negative placement, malformed JSON, no crashes"
+NFR-REL-02,NFR,Надежность: Сохранение атомарно; сбой не повреждает файл; загрузка read-only при ошибке.,,,ISSUE-007,High,0,3,LT-SESS-01,indirect,INDIRECT,save/load exercised; atomicity defect ISSUE-007 remains
+NFR-REL-03,NFR,"Надежность: Выход, фатальная ошибка и `SIGINT` освобождают ресурсы и восстанавливают терминал; нет busy-loop.",,,ISSUE-001,Critical,0,4,"LT-SESS-01, LT-LOAD-04",indirect,INDIRECT,adapter quit/recovery; app exit defect ISSUE-001 remains
+NFR-LOG-01,NFR,"Логирование: Журнал с timestamp, уровнем и контекстом; критические сообщения не теряются.",,,,,0,0,LT-SESS-01,direct,DIRECT-LAB5,logs written during the session campaign
+NFR-LOG-02,NFR,"Логирование: Ротация: ≤10 МБ на файл, до 5 архивов.",,,,,0,0,,none,NONE,rotation is not implemented/tested; untested: no TC and no lab5 check
+NFR-UX-01,NFR,"UX: Полное управление с клавиатуры, пригодность при `80×24`; прокрутка/панорамирование или предупреждение.",,,,,0,0,,none,NONE,80x24 keyboard/scroll scenario not exercised; untested: no TC and no lab5 check
+NFR-PORT-01,NFR,"Переносимость: Сборка и запуск на Linux, macOS, Windows.",,,,,0,0,,none,NONE,only Linux was executed; untested: no TC and no lab5 check
+NFR-TEST-01,NFR,"Тестируемость: Автотесты моделей, `StateManager`, JSON round-trip, smoke; CI; покрытие core ≥70 %.",,,,,0,0,LT-TRACE-01,direct,DIRECT-LAB5,traceability + existing ctest 16/16
+NFR-SEC-01,NFR,Безопасность: Пути только внутри `saves/`; запрет traversal и абсолютных путей; без внешних команд.,,,ISSUE-009,High,0,3,LT-SESS-01,indirect,INDIRECT,adapter rejects traversal; production defect ISSUE-009 remains

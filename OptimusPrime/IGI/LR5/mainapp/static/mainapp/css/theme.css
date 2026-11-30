@@ -1,0 +1,334 @@
+:root {
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    background-color: #0f1318;
+
+    --white: #1b2027;
+    --black: #f0f3f7;
+    --gray: #aab4c0;
+    --gray-soft: #242b33;
+    --border: #3b4652;
+
+    --red: #ff6b78;
+    --red-dark: #ff8a96;
+    --red-soft: #3a2227;
+
+    --yellow: #ffc857;
+    --yellow-dark: #e0a800;
+    --yellow-soft: #3b3320;
+
+    --blue: #63d8ff;
+    --blue-dark: #8ce7ff;
+    --blue-soft: #1b3039;
+
+    /* Тени */
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+    margin: 0 0 0.55em;
+}
+
+.theme-toggle__input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.theme-toggle__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    margin: 0;
+    color: #fff;
+    cursor: pointer;
+    user-select: none;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.theme-toggle__track {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 26px;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.25);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+    transition:
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.theme-toggle__thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    transition:
+        transform var(--transition),
+        background var(--transition);
+}
+
+.theme-toggle__input:checked + .theme-toggle__label .theme-toggle__track {
+    border-color: var(--yellow);
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.theme-toggle__input:checked + .theme-toggle__label .theme-toggle__thumb {
+    background: var(--yellow);
+    transform: translateX(22px);
+}
+
+.theme-toggle__input:focus-visible + .theme-toggle__label .theme-toggle__track {
+    outline: 2px dashed var(--yellow);
+    outline-offset: 3px;
+}
+
+.theme-toggle__text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+html[data-theme="dark"] body {
+    color: var(--black);
+    background-color: #0f1318;
+    background-image:
+        radial-gradient(circle at 0% 0%, rgba(255, 107, 120, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 100% 0%, rgba(99, 216, 255, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(255, 200, 87, 0.06) 0%, transparent 45%),
+        linear-gradient(180deg, #0f1318 0%, #151a21 100%);
+    background-attachment: fixed;
+}
+
+html[data-theme="dark"] body > header {
+    color: #fff;
+    background: linear-gradient(135deg, #8f1f2b 0%, #8a5b00 100%);
+}
+
+html[data-theme="dark"] body > header > p:first-child,
+html[data-theme="dark"] body > header nav a,
+html[data-theme="dark"] body > header nav a:link,
+html[data-theme="dark"] body > header nav a:visited,
+html[data-theme="dark"] body > header nav input[type="submit"],
+html[data-theme="dark"] thead th,
+html[data-theme="dark"] button:not(.slider__dot):not(.slider__nav),
+html[data-theme="dark"] input[type="submit"],
+html[data-theme="dark"] input[type="button"],
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] main section > blockquote::before,
+html[data-theme="dark"] .slider__slide,
+html[data-theme="dark"] .slider__caption,
+html[data-theme="dark"] .slider__nav {
+    color: #fff;
+}
+
+html[data-theme="dark"] body > header nav a:hover {
+    color: #101820;
+    background: var(--yellow);
+}
+
+html[data-theme="dark"] body > header nav input[type="submit"] {
+    background: rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] button:not(.slider__dot):not(.slider__nav),
+html[data-theme="dark"] input[type="submit"]:not(:disabled),
+html[data-theme="dark"] input[type="button"]:not(:disabled),
+html[data-theme="dark"] .btn {
+    background: linear-gradient(135deg, #c22b3a, #7d1f28);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] button:not(.slider__dot):not(.slider__nav):hover,
+html[data-theme="dark"] input[type="submit"]:hover:not(:disabled),
+html[data-theme="dark"] input[type="button"]:hover:not(:disabled),
+html[data-theme="dark"] .btn:hover {
+    color: #101820;
+    background: linear-gradient(135deg, var(--yellow), #c22b3a);
+}
+
+html[data-theme="dark"] button:not(.slider__dot):not(.slider__nav):disabled,
+html[data-theme="dark"] input[type="submit"]:disabled,
+html[data-theme="dark"] input[type="button"]:disabled {
+    background: #262b31;
+    box-shadow: none;
+    color: #7f8994;
+}
+
+html[data-theme="dark"] thead {
+    background: linear-gradient(135deg, #8f1f2b, #5f1720);
+}
+
+html[data-theme="dark"] tbody tr:nth-child(odd) {
+    background: #1a1f26;
+}
+
+html[data-theme="dark"] tbody tr:nth-child(even) {
+    background: #20262e;
+}
+
+html[data-theme="dark"] tbody tr:hover {
+    background: var(--blue-soft);
+}
+
+html[data-theme="dark"] tbody td {
+    color: var(--black);
+    border-bottom-color: var(--border);
+    border-right-color: var(--border);
+}
+
+html[data-theme="dark"] main table.grid-catalog tbody tr {
+    border-color: var(--border);
+}
+
+html[data-theme="dark"] td:empty {
+    background: repeating-linear-gradient(
+        45deg,
+        #1b2027,
+        #1b2027 6px,
+        #232a32 6px,
+        #232a32 12px
+    );
+}
+
+html[data-theme="dark"] main table img[alt^="Логотип"],
+html[data-theme="dark"] main img[alt^="Логотип"] {
+    border-color: #fff;
+}
+
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="password"],
+html[data-theme="dark"] input[type="email"],
+html[data-theme="dark"] input[type="number"],
+html[data-theme="dark"] input[type="search"],
+html[data-theme="dark"] input[type="tel"],
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+    background: #20262e;
+    border-color: var(--border);
+    color: var(--black);
+}
+
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus {
+    background: #262e37;
+    border-color: var(--blue);
+}
+
+html[data-theme="dark"] input:required {
+    border-left-color: var(--red);
+}
+
+html[data-theme="dark"] input:optional {
+    border-left-color: var(--blue);
+}
+
+html[data-theme="dark"] input:valid {
+    background-color: #1d2a24;
+}
+
+html[data-theme="dark"] input:invalid {
+    background-color: #332024;
+    border-color: #a85566;
+}
+
+html[data-theme="dark"] input:out-of-range {
+    background: #3a2227;
+    border-color: var(--red);
+}
+
+html[data-theme="dark"] input:in-range {
+    background: #1d2a24;
+}
+
+html[data-theme="dark"] input:disabled,
+html[data-theme="dark"] select:disabled,
+html[data-theme="dark"] textarea:disabled {
+    background: #262b31;
+    color: #7f8994;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: #8f9aa6;
+}
+
+html[data-theme="dark"] option {
+    background: #20262e;
+    color: var(--black);
+}
+
+html[data-theme="dark"] main article:has(code) code {
+    background: #0b0f14;
+    color: var(--yellow);
+}
+
+html[data-theme="dark"] .certificate {
+    background-blend-mode: lighten;
+}
+
+html[data-theme="dark"] ::selection {
+    background: var(--blue);
+    color: #101820;
+}
+
+html[data-theme="dark"] .scene {
+    background: linear-gradient(
+        180deg,
+        #0a1626 0%,
+        #102235 55%,
+        #17251a 55%,
+        #17251a 100%
+    );
+}
+
+html[data-theme="dark"] .scene::after {
+    text-shadow: 2px 2px 0 #0b1118, 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] .ground {
+    background: linear-gradient(180deg, #31522f 0%, #1f3b20 100%);
+    border-top-color: #3e6b3c;
+}
+
+html[data-theme="dark"] .house {
+    background: #242b33;
+}
+
+html[data-theme="dark"] .cloud,
+html[data-theme="dark"] .cloud::before,
+html[data-theme="dark"] .cloud::after {
+    background: #3a4654;
+}
+
+html[data-theme="dark"] .slider__counter {
+    color: var(--yellow);
+}

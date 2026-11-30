@@ -1,0 +1,41 @@
+{% extends 'mainapp/base.html' %}
+{% block content %}
+<section>
+    <h2>Наши точки продаж</h2>
+
+    {% if user.is_staff or user.is_superuser %}
+        <p><a href="{% url 'store_create' %}"><b>[+]</b> Добавить новую точку</a></p>
+    {% endif %}
+
+    <table>
+        <caption>Перечень розничных точек продаж и их режим работы</caption>
+        <thead>
+            <tr>
+                <th scope="col">Название</th>
+                <th scope="col">Адрес</th>
+                <th scope="col">Режим работы</th>
+                {% if user.is_staff or user.is_superuser %}<th scope="col">Управление</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for store in stores %}
+            <tr>
+                <td><b>{{ store.name }}</b></td>
+                <td>{{ store.address }}</td>
+                <td>{{ store.working_hours }}</td>
+                {% if user.is_staff or user.is_superuser %}
+                <td>
+                    <a href="{% url 'store_update' store.pk %}">Редактировать</a> | 
+                    <a href="{% url 'store_delete' store.pk %}">Удалить</a>
+                </td>
+                {% endif %}
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="{% if user.is_staff or user.is_superuser %}4{% else %}3{% endif %}">Точки продаж еще не добавлены.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

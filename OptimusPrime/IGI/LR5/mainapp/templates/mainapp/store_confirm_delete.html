@@ -1,0 +1,18 @@
+{% extends 'mainapp/base.html' %}
+{% block content %}
+<section>
+    <header>
+        <h2>Удаление объекта</h2>
+    </header>
+    <hr>
+    
+    <article>
+        <p>Вы уверены, что хотите безвозвратно удалить точку продаж <b>"{{ store.name }}"</b>?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">Да, удалить</button>
+            <a href="{% url 'store_points' %}">Отмена</a>
+        </form>
+    </article>
+</section>
+{% endblock %}

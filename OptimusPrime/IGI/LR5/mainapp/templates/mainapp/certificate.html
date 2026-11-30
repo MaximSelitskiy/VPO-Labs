@@ -1,0 +1,37 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}Сертификат качества - FoodDelivery{% endblock %}
+
+{% block content %}
+    <h3>Сертификат участника в <abbr title="Единый Реестр Сервисов Доставки Еды">ЕРСД</abbr></h3>
+    
+    <article class="certificate">
+        <p>Единый Реестр Сервисов Доставки Еды</p>
+        <p>Свидетельство</p>
+        <p>о качестве и безопасности продуктов</p>
+
+        <div>
+            <p class="city">г. Минск</p>
+            <p class="date"><time datetime="2026-09-16">16 Сентября 2026 г.</time></p>
+        </div>
+        
+        <p><q>ООО «Фуд Деливери»</q></p>
+        <p>(ИНН 7712345678)</p>
+        <p>Реестровый номер: 2509</p>
+        
+        <p>Председатель Реестра <span class="wonder-stamp"></span></p>
+        <p>А. В. Жвакина</p>
+        
+        <hr>
+        
+        <p>
+            <span class="stamp"></span>
+            <span class="company-details">
+                Ассоциация «Доставка Эко-Продуктов»<br>
+                220004, г. Минск, пр. Победителей, д. 15<br>
+                Тел: <a href="tel:+375172000000">+375 (17) 200-00-00</a><br>
+                E-mail: <a href="mailto:quality@fooddelivery.by">quality@fooddelivery.by</a>
+            </span>
+        </p>
+    </article>
+{% endblock %}

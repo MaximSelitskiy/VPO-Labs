@@ -1,0 +1,57 @@
+{
+  "id": "lab4-optimusprime-env",
+  "name": "OptimusPrime lab4",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8001",
+      "enabled": true
+    },
+    {
+      "key": "anon_base_url",
+      "value": "http://localhost:8001",
+      "enabled": true
+    },
+    {
+      "key": "username",
+      "value": "api_admin",
+      "enabled": true
+    },
+    {
+      "key": "password",
+      "value": "ApiAdmin123!",
+      "enabled": true
+    },
+    {
+      "key": "product_id",
+      "value": "7",
+      "enabled": true
+    },
+    {
+      "key": "product_name",
+      "value": "Сырник",
+      "enabled": true
+    },
+    {
+      "key": "csrf_token",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "sessionid",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "cart_item_id",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "employee_id",
+      "value": "",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

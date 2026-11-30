@@ -1,0 +1,185 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}Панель управления сайтом{% endblock %}
+
+{% block content %}
+{% load tz %}
+<header>
+    <h1>Управление контентом и прайс-листами</h1>
+    <p>Инструменты добавления, редактирования и финансового просчета заказов.</p>
+</header>
+
+<hr>
+
+<section>
+    <h2>Текущий прайс-лист товаров</h2>
+    <form method="get" action="">
+        <label>Поиск по виду товара:
+            <input type="text" name="category" value="{{ category_query }}">
+        </label>
+        <input type="submit" value="Найти">
+    </form>
+    <p>
+        <a href="{% url 'admin_add' 'product' %}"><b>[+] Добавить новый товар</b></a>
+    </p>
+
+    <table>
+        <caption>Список товаров в прайс-листе</caption>
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Название продукта</th>
+                <th scope="col">Категория (Вид)</th>
+                <th scope="col">Стоимость</th>
+                <th scope="col">Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.id }}</td>
+                <td><b>{{ product.name }}</b></td>
+                <td><i>{{ product.category|default:"—" }}</i></td>
+                <td>{{ product.price }} руб. / {{ product.get_unit_display }}</td>
+                <td>
+                    <a href="{% url 'admin_edit' 'product' product.id %}">Изменить</a> |
+                    <a href="{% url 'admin_delete' 'product' product.id %}">Удалить</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">Товары отсутствуют в базе данных.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<br>
+
+<section>
+    <h2>Оформленные заказы клиентов</h2>
+    <p>
+        <a href="{% url 'admin_add' 'order' %}"><b>[+] Создать ручной заказ</b></a>
+    </p>
+
+    <table>
+        <caption>Список оформленных заказов клиентов</caption>
+        <thead>
+            <tr>
+                <th scope="col">ID Заказа</th>
+                <th scope="col">Клиент</th>
+                <th scope="col">Дата оформления (Минск)</th>
+                <th scope="col">Содержимое заказа</th>
+                <th scope="col">Доставка</th>
+                <th scope="col">Итоговая сумма</th>
+                <th scope="col">Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in orders_data %}
+            <tr>
+                <td>{{ item.order.id }}</td>
+                <td>
+                    <b>{{ item.order.client.fio }}</b> 
+                    <br><small>Тел: {{ item.order.client.phone }}</small>
+                </td>
+                <td>{{ item.order.created_at|date:"d.m.Y H:i" }}</td>
+                <td>
+                    <ul>
+                        {% for order_item in item.order.orderitem_set.all %}
+                        <li>{{ order_item.product.name }} — {{ order_item.quantity }} шт.</li>
+                        {% empty %}
+                        <li><span>Товары не найдены</span></li>
+                        {% endfor %}
+                    </ul>
+                </td>
+                <td>{{ item.delivery_cost }} руб.</td>
+                <td><b><u>{{ item.total_sum }} руб.</u></b></td>
+                <td>
+                    <a href="{% url 'admin_edit' 'order' item.order.id %}">Правка</a> |
+                    <a href="{% url 'admin_delete' 'order' item.order.id %}">Отмена</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">Заказов пока нет.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<br>
+
+<section>
+    <h2>Фирмы-производители и контрагенты</h2>
+    <p>
+        <a href="{% url 'admin_add' 'company' %}"><b>[+] Добавить компанию</b></a>
+    </p>
+
+    <table>
+        <caption>Список фирм-контрагентов</caption>
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">История контрагента / Описание</th>
+                <th scope="col">Реквизиты</th>
+                <th scope="col">Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for company in companies %}
+            <tr>
+                <td>{{ company.id }}</td>
+                <td>{{ company.history|linebreaksbr }}</td>
+                <td><code>{{ company.requisites|linebreaksbr }}</code></td>
+                <td>
+                    <a href="{% url 'admin_edit' 'company' company.id %}">Правка</a> |
+                    <a href="{% url 'admin_delete' 'company' company.id %}">Удалить</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">Информация о компаниях-контрагентах отсутствует.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<br>
+
+<section>
+    <h2>Зарегистрированные клиенты (Назначение сотрудников)</h2>
+    <table>
+        <caption>Список зарегистрированных пользователей</caption>
+        <thead>
+            <tr>
+                <th scope="col">Логин пользователя</th>
+                <th scope="col">Email адрес</th>
+                <th scope="col">Текущий статус</th>
+                <th scope="col">Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in regular_users %}
+            <tr>
+                <td><b>{{ u.username }}</b></td>
+                <td>{{ u.email|default:"Не указан" }}</td>
+                <td><span>Обычный клиент</span></td>
+                <td>
+                    <a href="{% url 'make_employee' u.id %}">
+                        Сделать сотрудником
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">Нет доступных пользователей для назначения.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

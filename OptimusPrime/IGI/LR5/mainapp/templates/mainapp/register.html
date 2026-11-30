@@ -1,0 +1,20 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}Регистрация нового покупателя{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Регистрация в торговой системе (18+)</h2>
+    <p>Пожалуйста, заполните все поля для создания учетной записи.</p>
+    <hr>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <hr>
+        <input type="submit" value="Зарегистрироваться">
+    </form>
+</section>
+{% endblock %}

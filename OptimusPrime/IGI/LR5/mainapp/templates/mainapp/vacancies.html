@@ -1,0 +1,35 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}Карьера у нас - FoodDelivery{% endblock %}
+
+{% block content %}
+<section>
+    <header>
+        <h1>Работа в FoodDelivery</h1>
+        <p>Станьте частью динамичной команды. Мы предлагаем отличные условия и гибкий график.</p>
+    </header>
+    <hr>
+
+    <section aria-label="Список вакансий">
+        {% for job in vacancies %}
+            <article>
+                <header>
+                    <h2>{{ job.title }}</h2>
+                </header>
+                <ul>
+                    <li><b>Опыт работы:</b> {{ job.experience }}</li>
+                    <li><b>Оклад:</b> <b>{{ job.salary }}</b></li>
+                </ul>
+                <section>
+                    {{ job.description|linebreaks }}
+                </section>
+                <br>
+                <button type="button"><b>Откликнуться на вакансию</b></button>
+            </article>
+            <br>
+        {% empty %}
+            <p>На данный момент открытых вакансий нет. Зайдите позже!</p>
+        {% endfor %}
+    </section>
+</section>
+{% endblock %}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab4 — API/Postman отчёт</title>
+<style>
+body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f5f6f8; color: #1f2430; }
+main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { margin: 0 0 4px; font-size: 28px; }
+.sub { color: #5b6472; margin: 0 0 24px; }
+.cards { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
+.card { background: #fff; border: 1px solid #e1e5ea; border-radius: 10px; padding: 14px 18px; min-width: 150px; }
+.card .num { font-size: 26px; font-weight: 700; }
+.card .lbl { color: #5b6472; font-size: 13px; margin-top: 2px; }
+.card.bad .num { color: #c0392b; }
+.card.good .num { color: #1e8449; }
+.folder { background: #fff; border: 1px solid #e1e5ea; border-radius: 10px; margin-bottom: 20px; overflow: hidden; }
+.folder > h2 { font-size: 16px; margin: 0; padding: 14px 18px; background: #eef1f5; border-bottom: 1px solid #e1e5ea; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #eef1f5; vertical-align: top; }
+th { color: #5b6472; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+tr:last-child td { border-bottom: none; }
+.status { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.status.ok { background: #e7f6ec; color: #1e8449; }
+.status.err { background: #fdecea; color: #c0392b; }
+.assert { margin: 2px 0; }
+.assert.fail { color: #c0392b; }
+.assert.ok { color: #1e8449; }
+.err-detail { color: #7b241c; font-size: 13px; margin-top: 4px; }
+.note { background: #fff8e1; border: 1px solid #f0d98c; border-radius: 10px; padding: 14px 18px; margin-bottom: 24px; font-size: 14px; }
+code { background: #eef1f5; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+footer { color: #7a8494; font-size: 12px; text-align: center; margin-top: 24px; }
+</style></head><body><main>
+<h1>Lab4 — HTTP/Postman тестирование</h1>
+<p class="sub">OptimusPrime · IGI/LR5 · вариант A (HTML-эндпоинты, session + CSRF)</p>
+<div class="note">Полноценного token/JSON API у проекта нет. Коллекция проверяет существующие HTML/redirect-эндпоинты; авторизация — cookie <code>sessionid</code>, полученный из <code>Set-Cookie</code> при <code>POST /login/</code>, CSRF — cookie <code>csrftoken</code>. Запуск с <code>--ignore-redirects</code>. 6 ожидаемых падений — зафиксированные дефекты приложения, а не ошибки коллекции.</div>
+<div class="cards">
+<div class="card"><div class="num">36</div><div class="lbl">запросов</div></div>
+<div class="card good"><div class="num">65</div><div class="lbl">assertions пройдено</div></div>
+<div class="card bad"><div class="num">6</div><div class="lbl">assertions провалено</div></div>
+<div class="card"><div class="num">6</div><div class="lbl">запросов с падением</div></div>
+</div>
+<section class="folder">
+<h2>00. Публичные страницы и негативные проверки</h2>
+<table><thead><tr><th>Запрос</th><th>Код</th><th>Assertions</th></tr></thead><tbody>
+<tr><td>GET /login/ — получить CSRF</td><td><span class="status ok">200 OK</span></td><td><div class="assert ok">✓ GET /login/ возвращает 200</div><div class="assert ok">✓ форма авторизации присутствует</div><div class="assert ok">✓ CSRF cookie установлен</div></td></tr>
+<tr><td>POST /login/ — неверный пароль</td><td><span class="status ok">200 OK</span></td><td><div class="assert ok">✓ неверный пароль не авторизует (200 + ошибка)</div></td></tr>
+<tr><td>POST /login/ — без CSRF</td><td><span class="status err">403 Forbidden</span></td><td><div class="assert ok">✓ без CSRF возвращается 403</div></td></tr>
+<tr><td>GET /profile/ — без авторизации</td><td><span class="status ok">302 Found</span></td><td><div class="assert ok">✓ без авторизации возвращается 302</div><div class="assert ok">✓ редирект ведёт на /login/</div></td></tr>
+<tr><td>GET /panel/ — без авторизации</td><td><span class="status ok">302 Found</span></td><td><div class="assert ok">✓ без авторизации возвращается 302</div><div class="assert ok">✓ редирект ведёт на /login/</div></td></tr>
+<tr><td>GET /stats/ — без авторизации</td><td><span class="status ok">302 Found</span></td><td><div class="assert ok">✓ без авторизации возвращается 302</div><div class="assert ok">✓ редирект ведёт на /login/</div></td></tr>
+<tr><td>GET /employee-panel/ — без авторизации</td><td><span class="status ok">302 Found</span></td><td><div class="assert ok">✓ без авторизации возвращается 302</div><div class="assert ok">✓ редирект ведёт на /login/</div></td></tr>
+<tr><td>GET /control-panel/ — без авторизации</td><td><span class="status ok">302 Found</span></td><td><div class="assert ok">✓ без авторизации возвращается 302</div><div class="assert ok">✓ редирект ведёт на /login/</div></td></tr>
+<tr><td>GET /nonexistent/ — несуществующий маршрут</td><td><span class="status err">404 Not Found</span></td><td><div class="assert ok">✓ несуществующий маршрут возвращает 404</div></td></tr>
+<tr><td>GET /product/999999/ — несуществующий товар</td><td><span class="status err">404 Not Found</span></td><td><div class="assert ok">✓ несуществующий товар возвращает 404</div></td></tr>
+</tbody></table></section>
+<section class="folder">
+<h2>01. Авторизация и связывание сессии</h2>
+<table><thead><tr><th>Запрос</th><th>Код</th><th>Assertions</th></tr></thead><tbody>
+<tr><td>GET /login/ — обновить CSRF перед входом</td><td><span class="status ok">200 OK</span></td><td><div class="assert ok">✓ CSRF cookie установлен</div></td></tr>
+<tr><td>POST /login/ — валидные учётные данные</td><td><span class="status ok">302 Found</span></td><td><div class="assert ok">✓ POST /login/ возвращает 302</div><div class="assert ok">✓ редирект ведёт на /profile/</div><div class="assert ok">✓ сессионный cookie sessionid выдан</div></td></tr>
+<tr><td>GET /profile/ — с сессией</td><td><span class="status ok">200 OK</span></td><td><div class="assert ok">✓ GET /profile/ с сессией возвращает 200</div><div class="assert ok">✓ в профиле отображается пользователь</div><div class="assert ok">✓ сессионный cookie отправлен</div></td></tr>
+<tr><td>GET /panel/ — с сессией суперпользователя</td><td><span class="status ok">200 OK</span></td><td><div class="assert ok">✓ GET /panel/ возвращает 200</div><div class="assert ok">✓ панель управления отображается</div></td></tr>
+<tr><td>GET /stats/ — с сессией</td><td><span class="status ok">200 OK</span></td><td><div class="assert ok">✓ GET /stats/ возвращает 200</div><div class="assert ok">✓ страница аналитики отображается</div></td></tr>
+</tbody></table></section>
+<section class="folder">
+<h2>02. Каталог, новости и информационные страницы</h2>
+<table><thead><tr><th>Запрос</th><th>Код</th><th>Assertions</th></tr></thead><tbody>
+<tr><td>GET /products/ — каталог</td><td><span class="status ok">200 OK</span></td><td><div class="assert ok">✓ GET /products/ возвращает 200</div><div class="assert ok">✓ каталог содержит товар</div><div class="assert ok">✓ CSRF cookie установлен</div></td></tr>
+<tr><td>GET /product/{{product_id}}/ — карточка товара</td><td><span class="status ok">200 OK</span></td><td><div class="assert ok">✓ карточка товара возвращает 200</div><div class="assert ok">✓ карточка содержит название товара</div></td></tr>
+<tr><td>GET /news/ — новости</td><td><span class="status ok">200 OK</span></td><td><div class="assert ok">✓ GET /news/ возвращает 200</div><div class="assert ok">✓ список новостей отображается</div></td></tr>
+<tr><td>GET /contacts/ — сотрудники</td><td><span class="status ok">200 OK</span></td><td><div class="assert ok">✓ GET /contacts/ возвращает 200</div><div class="assert ok">✓ таблица сотрудников отображается</div></td></tr>
+<tr><td>GET /faq/ — FAQ</td><td><span class="status ok">200 OK</span></td><td><div class="assert ok">✓ GET /faq/ возвращает 200</div></td></tr>
+<tr><td>GET /reviews/ — отзывы</td><td><span class="status ok">200 OK</span></td><td><div class="assert ok">✓ GET /reviews/ возвращает 200</div><div class="assert ok">✓ страница отзывов отображается</div></td></tr>
+<tr><td>GET /cart/ — корзина</td><td><span class="status ok">200 OK</span></td><td><div class="assert ok">✓ GET /cart/ возвращает 200</div><div class="assert ok">✓ корзина отображается</div></td></tr>
+</tbody></table></section>
+<section class="folder">
+<h2>03. Корзина, checkout и известные дефекты</h2>
+<table><thead><tr><th>Запрос</th><th>Код</th><th>Assertions</th></tr></thead><tbody>
+<tr><td>POST /cart/add/{{product_id}}/ — добавить товар</td><td><span class="status err">500 Internal Server Error</span></td><td><div class="assert fail">✗ позитив: добавление в корзину возвращает 302</div><div class="err-detail">expected response to have status code 302 but got 500</div><div class="assert ok">✓ дефект зафиксирован: сейчас возвращается 500 (NoReverseMatch cart_view)</div></td></tr>
+<tr><td>GET /cart/ — извлечь id позиции</td><td><span class="status ok">200 OK</span></td><td><div class="assert ok">✓ GET /cart/ возвращает 200</div><div class="assert ok">✓ в корзине есть добавленный товар</div><div class="assert ok">✓ id позиции корзины извлечён</div></td></tr>
+<tr><td>POST /cart/update/{{cart_item_id}}/ — изменить количество</td><td><span class="status err">500 Internal Server Error</span></td><td><div class="assert fail">✗ позитив: изменение корзины возвращает 302</div><div class="err-detail">expected response to have status code 302 but got 500</div><div class="assert ok">✓ дефект зафиксирован: сейчас возвращается 500</div></td></tr>
+<tr><td>GET /cart/remove/{{cart_item_id}}/ — удалить позицию</td><td><span class="status err">500 Internal Server Error</span></td><td><div class="assert fail">✗ позитив: удаление возвращает 302</div><div class="err-detail">expected response to have status code 302 but got 500</div><div class="assert ok">✓ дефект зафиксирован: сейчас возвращается 500</div></td></tr>
+<tr><td>GET /checkout/ — страница оформления</td><td><span class="status err">500 Internal Server Error</span></td><td><div class="assert fail">✗ позитив: /checkout/ возвращает 200</div><div class="err-detail">expected response to have status code 200 but got 500</div><div class="assert ok">✓ дефект зафиксирован: сейчас 500 (нет checkout.html)</div></td></tr>
+<tr><td>GET /privacy/ — политика конфиденциальности</td><td><span class="status err">500 Internal Server Error</span></td><td><div class="assert fail">✗ позитив: /privacy/ возвращает 200</div><div class="err-detail">expected response to have status code 200 but got 500</div><div class="assert ok">✓ дефект зафиксирован: сейчас 500 (нет privacy.html)</div></td></tr>
+<tr><td>GET /control-panel/ — панель администратора</td><td><span class="status err">500 Internal Server Error</span></td><td><div class="assert fail">✗ позитив: /control-panel/ возвращает 200</div><div class="err-detail">expected response to have status code 200 but got 500</div><div class="assert ok">✓ дефект зафиксирован: сейчас 500 (нет onsite_admin.html)</div></td></tr>
+</tbody></table></section>
+<section class="folder">
+<h2>04. JSON /contacts/ и отзывы</h2>
+<table><thead><tr><th>Запрос</th><th>Код</th><th>Assertions</th></tr></thead><tbody>
+<tr><td>GET /contacts/ — обновить CSRF</td><td><span class="status ok">200 OK</span></td><td><div class="assert ok">✓ CSRF cookie установлен</div></td></tr>
+<tr><td>POST /contacts/ — валидный сотрудник (JSON)</td><td><span class="status ok">200 OK</span></td><td><div class="assert ok">✓ POST /contacts/ возвращает 200</div><div class="assert ok">✓ ответ ok=true</div><div class="assert ok">✓ структура employee содержит поля</div></td></tr>
+<tr><td>POST /contacts/ — невалидные данные</td><td><span class="status err">400 Bad Request</span></td><td><div class="assert ok">✓ невалидные данные возвращают 400</div><div class="assert ok">✓ ответ ok=false</div><div class="assert ok">✓ ошибки содержат поля формы</div></td></tr>
+<tr><td>POST /contacts/ — без CSRF</td><td><span class="status err">403 Forbidden</span></td><td><div class="assert ok">✓ без CSRF возвращается 403</div></td></tr>
+<tr><td>POST /reviews/ — добавить отзыв</td><td><span class="status ok">302 Found</span></td><td><div class="assert ok">✓ POST /reviews/ возвращает 302</div><div class="assert ok">✓ редирект ведёт на /profile/</div></td></tr>
+</tbody></table></section>
+<section class="folder">
+<h2>05. Выход из сессии</h2>
+<table><thead><tr><th>Запрос</th><th>Код</th><th>Assertions</th></tr></thead><tbody>
+<tr><td>POST /logout/ — выход</td><td><span class="status ok">302 Found</span></td><td><div class="assert ok">✓ POST /logout/ возвращает 302</div><div class="assert ok">✓ редирект ведёт на главную</div></td></tr>
+<tr><td>GET /profile/ — после выхода</td><td><span class="status ok">302 Found</span></td><td><div class="assert ok">✓ без авторизации возвращается 302</div><div class="assert ok">✓ редирект ведёт на /login/</div></td></tr>
+</tbody></table></section>
+<footer>Сгенерировано 2026-11-16 13:06</footer>
+</main></body></html>

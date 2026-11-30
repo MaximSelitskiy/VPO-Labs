@@ -1,0 +1,15 @@
+{% extends 'mainapp/base.html' %}
+
+{% block content %}
+<section>
+    <h1>Управление записью</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <p>
+            <button type="submit">Сохранить</button>
+            <a href="{% url 'onsite_admin_dashboard' %}">Отмена</a>
+        </p>
+    </form>
+</section>
+{% endblock %}

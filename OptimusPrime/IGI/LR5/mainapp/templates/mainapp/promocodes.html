@@ -1,0 +1,24 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}Купоны и промокоды - FoodDelivery{% endblock %}
+
+{% block content %}
+<section>
+    <h1>Промокоды и Скидки</h1>
+    <p>Используйте секретные коды при оформлении заказа, чтобы экономить на покупках.</p>
+    <hr>
+
+    {% for promo in promocodes %}
+        <article>
+            <h3>Скидка: {{ promo.discount }}</h3>
+            <p>{{ promo.description }}</p>
+            <p>
+                Код купона: <code><b>{{ promo.code }}</b></code>
+            </p>
+        </article>
+        <br>
+    {% empty %}
+        <p>Активных промокодов на сегодня нет. Следите за обновлениями!</p>
+    {% endfor %}
+</section>
+{% endblock %}

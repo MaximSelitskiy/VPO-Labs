@@ -1,0 +1,554 @@
+{
+  "project_name": "Fixture Project",
+  "map": {
+    "name": "Fixture Map",
+    "id": "map-fixed-id",
+    "width": 10,
+    "height": 10
+  },
+  "available_unit_types": [
+    "ENEMY",
+    "FRIEND",
+    "ALLY"
+  ],
+  "available_item_types": [
+    "WEAPON",
+    "POTION",
+    "ARMOR"
+  ],
+  "unit_pool": [
+    {
+      "id": "unit-pool-id",
+      "name": "PoolUnit",
+      "type": "FRIEND",
+      "inventory": [
+        {
+          "id": "inv-000",
+          "name": "Potion000",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-001",
+          "name": "Potion001",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-002",
+          "name": "Potion002",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-003",
+          "name": "Potion003",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-004",
+          "name": "Potion004",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-005",
+          "name": "Potion005",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-006",
+          "name": "Potion006",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-007",
+          "name": "Potion007",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-008",
+          "name": "Potion008",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-009",
+          "name": "Potion009",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-010",
+          "name": "Potion010",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-011",
+          "name": "Potion011",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-012",
+          "name": "Potion012",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-013",
+          "name": "Potion013",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-014",
+          "name": "Potion014",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-015",
+          "name": "Potion015",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-016",
+          "name": "Potion016",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-017",
+          "name": "Potion017",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-018",
+          "name": "Potion018",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-019",
+          "name": "Potion019",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-020",
+          "name": "Potion020",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-021",
+          "name": "Potion021",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-022",
+          "name": "Potion022",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-023",
+          "name": "Potion023",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-024",
+          "name": "Potion024",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-025",
+          "name": "Potion025",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-026",
+          "name": "Potion026",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-027",
+          "name": "Potion027",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-028",
+          "name": "Potion028",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-029",
+          "name": "Potion029",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-030",
+          "name": "Potion030",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-031",
+          "name": "Potion031",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-032",
+          "name": "Potion032",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-033",
+          "name": "Potion033",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-034",
+          "name": "Potion034",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-035",
+          "name": "Potion035",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-036",
+          "name": "Potion036",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-037",
+          "name": "Potion037",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-038",
+          "name": "Potion038",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-039",
+          "name": "Potion039",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-040",
+          "name": "Potion040",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-041",
+          "name": "Potion041",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-042",
+          "name": "Potion042",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-043",
+          "name": "Potion043",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-044",
+          "name": "Potion044",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-045",
+          "name": "Potion045",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-046",
+          "name": "Potion046",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-047",
+          "name": "Potion047",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-048",
+          "name": "Potion048",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-049",
+          "name": "Potion049",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-050",
+          "name": "Potion050",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-051",
+          "name": "Potion051",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-052",
+          "name": "Potion052",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-053",
+          "name": "Potion053",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-054",
+          "name": "Potion054",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-055",
+          "name": "Potion055",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-056",
+          "name": "Potion056",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-057",
+          "name": "Potion057",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-058",
+          "name": "Potion058",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-059",
+          "name": "Potion059",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-060",
+          "name": "Potion060",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-061",
+          "name": "Potion061",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-062",
+          "name": "Potion062",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-063",
+          "name": "Potion063",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-064",
+          "name": "Potion064",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-065",
+          "name": "Potion065",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-066",
+          "name": "Potion066",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-067",
+          "name": "Potion067",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-068",
+          "name": "Potion068",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-069",
+          "name": "Potion069",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-070",
+          "name": "Potion070",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-071",
+          "name": "Potion071",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-072",
+          "name": "Potion072",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-073",
+          "name": "Potion073",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-074",
+          "name": "Potion074",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-075",
+          "name": "Potion075",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-076",
+          "name": "Potion076",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-077",
+          "name": "Potion077",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-078",
+          "name": "Potion078",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-079",
+          "name": "Potion079",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-080",
+          "name": "Potion080",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-081",
+          "name": "Potion081",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-082",
+          "name": "Potion082",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-083",
+          "name": "Potion083",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-084",
+          "name": "Potion084",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-085",
+          "name": "Potion085",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-086",
+          "name": "Potion086",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-087",
+          "name": "Potion087",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-088",
+          "name": "Potion088",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-089",
+          "name": "Potion089",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-090",
+          "name": "Potion090",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-091",
+          "name": "Potion091",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-092",
+          "name": "Potion092",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-093",
+          "name": "Potion093",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-094",
+          "name": "Potion094",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-095",
+          "name": "Potion095",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-096",
+          "name": "Potion096",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-097",
+          "name": "Potion097",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-098",
+          "name": "Potion098",
+          "type": "POTION"
+        },
+        {
+          "id": "inv-099",
+          "name": "Potion099",
+          "type": "POTION"
+        }
+      ]
+    }
+  ],
+  "units_in_world": [
+    {
+      "id": "unit-world-id",
+      "name": "WorldUnit",
+      "type": "ENEMY",
+      "pos": {
+        "x": 2,
+        "y": 3
+      },
+      "inventory": []
+    }
+  ],
+  "item_pool": [
+    {
+      "id": "item-pool-id",
+      "name": "PoolSword",
+      "type": "WEAPON"
+    }
+  ],
+  "items_in_world": [
+    {
+      "id": "item-world-id",
+      "name": "WorldRelic",
+      "type": "POTION"
+    }
+  ]
+}

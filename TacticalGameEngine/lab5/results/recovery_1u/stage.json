@@ -1,0 +1,13 @@
+{
+  "id": "recovery_1u",
+  "users": 1,
+  "duration_s": 20,
+  "pause_min_s": 0.2,
+  "pause_max_s": 0.8,
+  "map_w": 100,
+  "map_h": 100,
+  "units": 200,
+  "world_units": 150,
+  "items": 100,
+  "locust_exit_code": 0
+}

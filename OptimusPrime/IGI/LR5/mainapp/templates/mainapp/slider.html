@@ -1,0 +1,87 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block title %}Слайдер акций — FoodDelivery{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'mainapp/css/slider.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="slider-page" aria-labelledby="slider-page-title">
+    <h1 id="slider-page-title">Слайдер акций</h1>
+    <p>
+        Промо-слайдер с автопрокруткой, стрелками, подписями и пагинацией.
+        Каждый слайд — отдельная ссылка на соответствующий раздел сайта.
+    </p>
+
+    <div class="slider" id="promo-slider" role="region"
+         aria-roledescription="карусель" aria-label="Акции FoodDelivery">
+        <div class="slider__viewport">
+            <div class="slider__track">
+                {% for slide in slides %}
+                <a class="slider__slide" href="{{ slide.url }}">
+                    <img class="slider__image" src="{% static slide.image %}" alt="{{ slide.caption }}">
+                    <span class="slider__overlay" aria-hidden="true"></span>
+                    <span class="slider__caption">{{ slide.caption }}</span>
+                </a>
+                {% empty %}
+                <div class="slider__empty">Слайды пока не добавлены.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="slider-settings">
+        <label for="slider-delay">Задержка автопрокрутки, сек:</label>
+        <input type="number" id="slider-delay" name="slider-delay"
+               min="1" max="60" step="1" inputmode="numeric"
+               value="{{ slider_delay|default:5 }}">
+        <span class="slider-settings__hint">
+            Сейчас: <output id="slider-delay-output" for="slider-delay">{{ slider_delay|default:5 }}</output> с.
+            Изменение сразу перезапускает таймер.
+        </span>
+    </div>
+
+    <p class="slider-page__note">
+        <small>
+            Параметры слайдера — <code>loop</code>, <code>navs</code>, <code>pags</code>,
+            <code>auto</code>, <code>stopMouseHover</code> и <code>delay</code> — передаются
+            в конструктор класса <code>Slider</code>.
+        </small>
+    </p>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'mainapp/js/slider.js' %}" defer></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const sliderElement = document.getElementById('promo-slider');
+        const delayInput = document.getElementById('slider-delay');
+        const delayOutput = document.getElementById('slider-delay-output');
+
+        if (!sliderElement || !delayInput || !window.Slider) {
+            return;
+        }
+
+        const initialDelay = Number(delayInput.value) || 5;
+        const slider = new window.Slider(sliderElement, {
+            loop: true,
+            navs: true,
+            pags: true,
+            auto: true,
+            stopMouseHover: true,
+            delay: initialDelay
+        });
+
+        delayInput.addEventListener('input', function () {
+            const appliedDelay = slider.setDelay(this.value);
+
+            if (appliedDelay !== null && delayOutput) {
+                delayOutput.textContent = appliedDelay;
+            }
+        });
+    });
+</script>
+{% endblock %}

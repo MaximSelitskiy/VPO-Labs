@@ -1,0 +1,1090 @@
+{
+  "info": {
+    "_postman_id": "9a9d8f34-6b7a-4f1f-9d12-lab4-optimusprime",
+    "name": "OptimusPrime IGI LR5 — lab4",
+    "description": "HTTP-проверки существующего Django-приложения. JSON API в проекте отсутствует (кроме /contacts/), поэтому проверяются HTML/redirect эндпоинты, CSRF и сессионная авторизация. Запускать с --ignore-redirects.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8001"
+    },
+    {
+      "key": "anon_base_url",
+      "value": "http://localhost:8001"
+    },
+    {
+      "key": "username",
+      "value": "api_admin"
+    },
+    {
+      "key": "password",
+      "value": "ApiAdmin123!"
+    },
+    {
+      "key": "product_id",
+      "value": "7"
+    },
+    {
+      "key": "product_name",
+      "value": "Сырник"
+    },
+    {
+      "key": "csrf_token",
+      "value": ""
+    },
+    {
+      "key": "sessionid",
+      "value": ""
+    },
+    {
+      "key": "cart_item_id",
+      "value": ""
+    },
+    {
+      "key": "employee_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "00. Публичные страницы и негативные проверки",
+      "item": [
+        {
+          "name": "GET /login/ — получить CSRF",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/login/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"GET /login/ возвращает 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"форма авторизации присутствует\", () => pm.expect(pm.response.text()).to.include(\"Авторизация\"));",
+                  "const csrf = pm.cookies.get(\"csrftoken\") || \"\";",
+                  "pm.environment.set(\"csrf_token\", csrf);",
+                  "pm.test(\"CSRF cookie установлен\", () => pm.expect(csrf).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /login/ — неверный пароль",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{base_url}}/login/",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "wrong-password",
+                  "type": "text"
+                },
+                {
+                  "key": "csrfmiddlewaretoken",
+                  "value": "{{csrf_token}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"неверный пароль не авторизует (200 + ошибка)\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.text()).to.include(\"Неверное имя пользователя или пароль\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /login/ — без CSRF",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{base_url}}/login/",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"без CSRF возвращается 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /profile/ — без авторизации",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{anon_base_url}}/profile/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"без авторизации возвращается 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"редирект ведёт на /login/\", () => pm.expect(pm.response.headers.get(\"Location\") || \"\").to.include(\"/login/\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /panel/ — без авторизации",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{anon_base_url}}/panel/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"без авторизации возвращается 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"редирект ведёт на /login/\", () => pm.expect(pm.response.headers.get(\"Location\") || \"\").to.include(\"/login/\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /stats/ — без авторизации",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{anon_base_url}}/stats/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"без авторизации возвращается 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"редирект ведёт на /login/\", () => pm.expect(pm.response.headers.get(\"Location\") || \"\").to.include(\"/login/\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /employee-panel/ — без авторизации",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{anon_base_url}}/employee-panel/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"без авторизации возвращается 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"редирект ведёт на /login/\", () => pm.expect(pm.response.headers.get(\"Location\") || \"\").to.include(\"/login/\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /control-panel/ — без авторизации",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{anon_base_url}}/control-panel/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"без авторизации возвращается 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"редирект ведёт на /login/\", () => pm.expect(pm.response.headers.get(\"Location\") || \"\").to.include(\"/login/\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /nonexistent/ — несуществующий маршрут",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{anon_base_url}}/nonexistent/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"несуществующий маршрут возвращает 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /product/999999/ — несуществующий товар",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{anon_base_url}}/product/999999/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"несуществующий товар возвращает 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "01. Авторизация и связывание сессии",
+      "item": [
+        {
+          "name": "GET /login/ — обновить CSRF перед входом",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/login/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = pm.cookies.get(\"csrftoken\") || \"\";",
+                  "pm.environment.set(\"csrf_token\", csrf);",
+                  "pm.test(\"CSRF cookie установлен\", () => pm.expect(csrf).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /login/ — валидные учётные данные",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{base_url}}/login/",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                },
+                {
+                  "key": "csrfmiddlewaretoken",
+                  "value": "{{csrf_token}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "description": "sessionid из Set-Cookie используется следующими запросами."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"POST /login/ возвращает 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"редирект ведёт на /profile/\", () => pm.expect(pm.response.headers.get(\"Location\") || \"\").to.include(\"/profile/\"));",
+                  "const sid = pm.cookies.get(\"sessionid\") || \"\";",
+                  "pm.environment.set(\"sessionid\", sid);",
+                  "pm.test(\"сессионный cookie sessionid выдан\", () => pm.expect(sid).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /profile/ — с сессией",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/profile/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"GET /profile/ с сессией возвращает 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"в профиле отображается пользователь\", () => pm.expect(pm.response.text()).to.include(pm.environment.get(\"username\")));",
+                  "pm.test(\"сессионный cookie отправлен\", () => pm.expect(pm.cookies.get(\"sessionid\") || \"\").to.not.be.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /panel/ — с сессией суперпользователя",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/panel/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"GET /panel/ возвращает 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"панель управления отображается\", () => pm.expect(pm.response.text()).to.include(\"Управление контентом\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /stats/ — с сессией",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/stats/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"GET /stats/ возвращает 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"страница аналитики отображается\", () => pm.expect(pm.response.text()).to.include(\"Панель бизнес-аналитики\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02. Каталог, новости и информационные страницы",
+      "item": [
+        {
+          "name": "GET /products/ — каталог",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/products/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"GET /products/ возвращает 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"каталог содержит товар\", () => pm.expect(pm.response.text()).to.include(pm.environment.get(\"product_name\")));",
+                  "const csrf = pm.cookies.get(\"csrftoken\") || \"\";",
+                  "pm.environment.set(\"csrf_token\", csrf);",
+                  "pm.test(\"CSRF cookie установлен\", () => pm.expect(csrf).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /product/{{product_id}}/ — карточка товара",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/product/{{product_id}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"карточка товара возвращает 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"карточка содержит название товара\", () => pm.expect(pm.response.text()).to.include(pm.environment.get(\"product_name\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /news/ — новости",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/news/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"GET /news/ возвращает 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"список новостей отображается\", () => pm.expect(pm.response.text()).to.include(\"Новости сервиса\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /contacts/ — сотрудники",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/contacts/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"GET /contacts/ возвращает 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"таблица сотрудников отображается\", () => pm.expect(pm.response.text()).to.include(\"Наши сотрудники\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /faq/ — FAQ",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/faq/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"GET /faq/ возвращает 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /reviews/ — отзывы",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/reviews/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"GET /reviews/ возвращает 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"страница отзывов отображается\", () => pm.expect(pm.response.text()).to.include(\"Отзывы о сервисе\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /cart/ — корзина",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/cart/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"GET /cart/ возвращает 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"корзина отображается\", () => pm.expect(pm.response.text()).to.include(\"Ваша корзина\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03. Корзина, checkout и известные дефекты",
+      "item": [
+        {
+          "name": "POST /cart/add/{{product_id}}/ — добавить товар",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf_token}}"
+              }
+            ],
+            "url": "{{base_url}}/cart/add/{{product_id}}/",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "csrfmiddlewaretoken",
+                  "value": "{{csrf_token}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"позитив: добавление в корзину возвращает 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"дефект зафиксирован: сейчас возвращается 500 (NoReverseMatch cart_view)\", () => pm.response.to.have.status(500));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /cart/ — извлечь id позиции",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/cart/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"GET /cart/ возвращает 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"в корзине есть добавленный товар\", () => pm.expect(pm.response.text()).to.include(pm.environment.get(\"product_name\")));",
+                  "const marker = \"cart/update/\";",
+                  "const html = pm.response.text();",
+                  "const at = html.indexOf(marker);",
+                  "const itemId = at >= 0 ? html.slice(at + marker.length).split(\"/\")[0] : \"\";",
+                  "pm.environment.set(\"cart_item_id\", itemId);",
+                  "pm.test(\"id позиции корзины извлечён\", () => pm.expect(itemId).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /cart/update/{{cart_item_id}}/ — изменить количество",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf_token}}"
+              }
+            ],
+            "url": "{{base_url}}/cart/update/{{cart_item_id}}/",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "action",
+                  "value": "increase",
+                  "type": "text"
+                },
+                {
+                  "key": "csrfmiddlewaretoken",
+                  "value": "{{csrf_token}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"позитив: изменение корзины возвращает 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"дефект зафиксирован: сейчас возвращается 500\", () => pm.response.to.have.status(500));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /cart/remove/{{cart_item_id}}/ — удалить позицию",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/cart/remove/{{cart_item_id}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"позитив: удаление возвращает 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"дефект зафиксирован: сейчас возвращается 500\", () => pm.response.to.have.status(500));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /checkout/ — страница оформления",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/checkout/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"позитив: /checkout/ возвращает 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"дефект зафиксирован: сейчас 500 (нет checkout.html)\", () => pm.response.to.have.status(500));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /privacy/ — политика конфиденциальности",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/privacy/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"позитив: /privacy/ возвращает 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"дефект зафиксирован: сейчас 500 (нет privacy.html)\", () => pm.response.to.have.status(500));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /control-panel/ — панель администратора",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/control-panel/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"позитив: /control-panel/ возвращает 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"дефект зафиксирован: сейчас 500 (нет onsite_admin.html)\", () => pm.response.to.have.status(500));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04. JSON /contacts/ и отзывы",
+      "item": [
+        {
+          "name": "GET /contacts/ — обновить CSRF",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/contacts/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = pm.cookies.get(\"csrftoken\") || \"\";",
+                  "pm.environment.set(\"csrf_token\", csrf);",
+                  "pm.test(\"CSRF cookie установлен\", () => pm.expect(csrf).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /contacts/ — валидный сотрудник (JSON)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Requested-With",
+                "value": "XMLHttpRequest"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf_token}}"
+              }
+            ],
+            "url": "{{base_url}}/contacts/",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "full_name",
+                  "value": "Newman Тестовый Сотрудник",
+                  "type": "text"
+                },
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": "lab4/postman/fixtures/test-photo.png"
+                },
+                {
+                  "key": "description",
+                  "value": "Проверка JSON-эндпоинта",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "+375 (29) 555-44-33",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "newman@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "website",
+                  "value": "https://example.com/newman.html",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"POST /contacts/ возвращает 200\", () => pm.response.to.have.status(200));",
+                  "let contactData = {}; try { contactData = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ответ ok=true\", () => pm.expect(contactData.ok).to.eql(true));",
+                  "pm.test(\"структура employee содержит поля\", () => {",
+                  "  pm.expect(contactData.employee).to.be.an(\"object\");",
+                  "  pm.expect(contactData.employee).to.have.property(\"full_name\", \"Newman Тестовый Сотрудник\");",
+                  "  pm.expect(contactData.employee).to.have.property(\"email\", \"newman@example.com\");",
+                  "  pm.expect(contactData.employee).to.have.property(\"website\", \"https://example.com/newman.html\");",
+                  "  pm.expect(contactData.employee.photo_url).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "pm.environment.set(\"employee_id\", contactData.employee ? String(contactData.employee.id) : \"\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /contacts/ — невалидные данные",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Requested-With",
+                "value": "XMLHttpRequest"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf_token}}"
+              }
+            ],
+            "url": "{{base_url}}/contacts/",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "full_name",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"невалидные данные возвращают 400\", () => pm.response.to.have.status(400));",
+                  "let invalidData = {}; try { invalidData = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ответ ok=false\", () => pm.expect(invalidData.ok).to.eql(false));",
+                  "pm.test(\"ошибки содержат поля формы\", () => {",
+                  "  pm.expect(invalidData.errors).to.be.an(\"object\");",
+                  "  pm.expect(invalidData.errors).to.have.property(\"full_name\");",
+                  "  pm.expect(invalidData.errors).to.have.property(\"photo\");",
+                  "  pm.expect(invalidData.errors).to.have.property(\"description\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /contacts/ — без CSRF",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Requested-With",
+                "value": "XMLHttpRequest"
+              }
+            ],
+            "url": "{{base_url}}/contacts/",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "full_name",
+                  "value": "Без CSRF",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Проверка",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "+375 (29) 555-44-33",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "no-csrf@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "website",
+                  "value": "https://example.com/no-csrf.html",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"без CSRF возвращается 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /reviews/ — добавить отзыв",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{base_url}}/reviews/",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "text",
+                  "value": "Отзыв из Newman",
+                  "type": "text"
+                },
+                {
+                  "key": "rating",
+                  "value": "5",
+                  "type": "text"
+                },
+                {
+                  "key": "csrfmiddlewaretoken",
+                  "value": "{{csrf_token}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"POST /reviews/ возвращает 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"редирект ведёт на /profile/\", () => pm.expect(pm.response.headers.get(\"Location\") || \"\").to.include(\"/profile/\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05. Выход из сессии",
+      "item": [
+        {
+          "name": "POST /logout/ — выход",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{base_url}}/logout/",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "csrfmiddlewaretoken",
+                  "value": "{{csrf_token}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"POST /logout/ возвращает 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"редирект ведёт на главную\", () => pm.expect(pm.response.headers.get(\"Location\") || \"\").to.include(\"/\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /profile/ — после выхода",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/profile/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"без авторизации возвращается 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"редирект ведёт на /login/\", () => pm.expect(pm.response.headers.get(\"Location\") || \"\").to.include(\"/login/\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

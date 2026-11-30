@@ -1,0 +1,57 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}Моя история покупок{% endblock %}
+
+{% block content %}
+<header>
+    <h1>Личный кабинет покупателя</h1>
+    <p>Добро пожаловать, <b>{{ client_profile.fio }}</b>! Здесь вы можете отслеживать статус и историю ваших заказов.</p>
+</header>
+
+<hr>
+
+<section>
+    <h2>История ваших заказов</h2>
+    <table>
+        <caption>Ваши прошлые заказы в магазине</caption>
+        <thead>
+            <tr>
+                <th scope="col">ID Заказа</th>
+                <th scope="col">Дата оформления (Минск)</th>
+                <th scope="col">Купленные товары</th>
+                <th scope="col">Назначенный менеджер</th>
+                <th scope="col">Итоговая сумма</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in orders_data %}
+            <tr>
+                <td>{{ item.order.id }}</td>
+                <td>{{ item.order.created_at|date:"d.m.Y H:i" }}</td>
+                <td>
+                    <ul>
+                        {% for order_item in item.order.orderitem_set.all %}
+                        <li>{{ order_item.product.name }} — {{ order_item.quantity }} шт.</li>
+                        {% endfor %}
+                    </ul>
+                </td>
+                <td>
+                    {% if item.order.employee %}
+                        {{ item.order.employee.user.get_full_name|default:item.order.employee.user.username }}
+                    {% else %}
+                        <i>Назначается</i>
+                    {% endif %}
+                </td>
+                <td><b><u>{{ item.total_sum }} руб.</u></b> <br><small>(включая доставку)</small></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">
+                    Вы еще не совершили ни одной покупки. Самое время заглянуть в наш <a href="{% url 'products' %}">каталог товаров</a>!
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

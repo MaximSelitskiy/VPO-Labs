@@ -1,0 +1,166 @@
+{
+  "base_url": "http://127.0.0.1:8001",
+  "database": "/home/maxich-prime/Programming/VPO/OptimusPrime/IGI/LR5/lab4/db/api_test.sqlite3",
+  "generated_at": "2026-11-16T13:11:13",
+  "results": [
+    {
+      "section": "Доступ без авторизации",
+      "name": "/profile/",
+      "status": "PASS",
+      "detail": "HTTP 302, Location=/login/?next=/profile/"
+    },
+    {
+      "section": "Доступ без авторизации",
+      "name": "/panel/",
+      "status": "PASS",
+      "detail": "HTTP 302, Location=/login/?next=/panel/"
+    },
+    {
+      "section": "Доступ без авторизации",
+      "name": "/stats/",
+      "status": "PASS",
+      "detail": "HTTP 302, Location=/login/?next=/stats/"
+    },
+    {
+      "section": "Доступ без авторизации",
+      "name": "/employee-panel/",
+      "status": "PASS",
+      "detail": "HTTP 302, Location=/login/?next=/employee-panel/"
+    },
+    {
+      "section": "Доступ без авторизации",
+      "name": "/control-panel/",
+      "status": "PASS",
+      "detail": "HTTP 302, Location=/login/?next=/control-panel/"
+    },
+    {
+      "section": "Авторизация",
+      "name": "вход sec_attacker",
+      "status": "PASS",
+      "detail": "HTTP 302 → /profile/"
+    },
+    {
+      "section": "Доступ обычного пользователя к админ-разделам",
+      "name": "/panel/",
+      "status": "PASS",
+      "detail": "HTTP 302, Location=/login/?next=/panel/"
+    },
+    {
+      "section": "Доступ обычного пользователя к админ-разделам",
+      "name": "поведение 302 вместо 403",
+      "status": "INFO",
+      "detail": "аутентифицированный пользователь перенаправляется на /login/, а не получает 403"
+    },
+    {
+      "section": "Доступ обычного пользователя к админ-разделам",
+      "name": "/stats/",
+      "status": "PASS",
+      "detail": "HTTP 302, Location=/login/?next=/stats/"
+    },
+    {
+      "section": "Доступ обычного пользователя к админ-разделам",
+      "name": "/control-panel/",
+      "status": "PASS",
+      "detail": "HTTP 302, Location=/login/?next=/control-panel/"
+    },
+    {
+      "section": "Доступ обычного пользователя к админ-разделам",
+      "name": "/admin/",
+      "status": "PASS",
+      "detail": "HTTP 302, Location=/admin/login/?next=/admin/"
+    },
+    {
+      "section": "IDOR корзины",
+      "name": "анонимное GET-удаление чужой позиции",
+      "status": "FAIL",
+      "detail": "HTTP 500; позиция id=14 удалена"
+    },
+    {
+      "section": "IDOR корзины",
+      "name": "чужой пользователь меняет количество",
+      "status": "FAIL",
+      "detail": "HTTP 500; quantity=2 (ожидалось 1 у владельца)"
+    },
+    {
+      "section": "Изменение состояния через GET (CSRF)",
+      "name": "GET /cart/add/7/ без CSRF-токена",
+      "status": "FAIL",
+      "detail": "HTTP 500; позиций в БД: 6 → 7 (в новой анонимной корзине: 1)"
+    },
+    {
+      "section": "Изменение состояния через GET (CSRF)",
+      "name": "GET /admin-panel/delete/.../ (товар SEC Delete Me)",
+      "status": "FAIL",
+      "detail": "HTTP 302; товар удалён"
+    },
+    {
+      "section": "Утечка отладочной информации",
+      "name": "GET /checkout/ при DEBUG=True",
+      "status": "FAIL",
+      "detail": "HTTP 500=True, Traceback=True, абсолютный путь=True, фрагмент SECRET_KEY=False, DEBUG=True=True"
+    },
+    {
+      "section": "Заголовки безопасности",
+      "name": "GET /",
+      "status": "INFO",
+      "detail": "Content-Security-Policy=—; Strict-Transport-Security=—; X-Content-Type-Options=nosniff; X-Frame-Options=DENY; Referrer-Policy=same-origin; Permissions-Policy=—"
+    },
+    {
+      "section": "Заголовки безопасности",
+      "name": "отсутствующие заголовки",
+      "status": "FAIL",
+      "detail": "Content-Security-Policy, Strict-Transport-Security, Permissions-Policy"
+    },
+    {
+      "section": "Cookie",
+      "name": "флаги sessionid при входе",
+      "status": "FAIL",
+      "detail": "sessionid=uvbvcye77xhxktu2spv9wnzanbafgbwx; expires=Mon, 30 Nov 2026 10:11:13 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "section": "Cookie",
+      "name": "флаги csrftoken при входе",
+      "status": "INFO",
+      "detail": "csrftoken=g5LVOnMFhDrKTpG1d5COMBG0qvppUZVn; expires=Mon, 15 Nov 2027 10:11:13 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "section": "Публичный JSON-эндпоинт",
+      "name": "POST /contacts/ без авторизации создаёт сотрудника",
+      "status": "FAIL",
+      "detail": "HTTP 200; сотрудников было 16, создан=True"
+    },
+    {
+      "section": "Логирование",
+      "name": "конфигурация LOGGING",
+      "status": "INFO",
+      "detail": "handlers=['console'], файловых handlers=0; delivery_debug.log в settings.py не упоминается"
+    },
+    {
+      "section": "Логирование",
+      "name": "события безопасности",
+      "status": "FAIL",
+      "detail": "только console-вывод; нет логирования входов, смены пароля, удаления объектов и ошибок доступа"
+    }
+  ],
+  "evidence": {
+    "debug_markers": {
+      "HTTP 500": true,
+      "Traceback": true,
+      "абсолютный путь": true,
+      "фрагмент SECRET_KEY": false,
+      "DEBUG=True": true
+    },
+    "headers": {
+      "Content-Security-Policy": "—",
+      "Strict-Transport-Security": "—",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "same-origin",
+      "Permissions-Policy": "—"
+    },
+    "login_set_cookie": [
+      "csrftoken=g5LVOnMFhDrKTpG1d5COMBG0qvppUZVn; expires=Mon, 15 Nov 2027 10:11:13 GMT; Max-Age=31449600; Path=/; SameSite=Lax",
+      "sessionid=uvbvcye77xhxktu2spv9wnzanbafgbwx; expires=Mon, 30 Nov 2026 10:11:13 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    ]
+  }
+}

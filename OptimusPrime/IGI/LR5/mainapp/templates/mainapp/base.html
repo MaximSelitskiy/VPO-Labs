@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8"
+     name="robots">
+    <title>{% block title %}Доставка продуктов{% endblock %}</title>
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (error) {
+                /* localStorage недоступен — остаёмся на светлой теме. */
+            }
+        })();
+    </script>
+    <link rel="icon" type="image/png" href="{% static 'mainapp/images/favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'mainapp/css/style.css' %}?v=2">
+    {% block extra_head %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'mainapp/css/theme.css' %}?v=2">
+</head>
+
+<body>
+    <div class="cart-preloader-container hidden" id="preloader">
+        <svg class="cart-preloader-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            
+            <g stroke="currentColor" opacity="0.2" stroke-width="2">
+                <path d="M3 3h2l.4 2"/>
+                <path d="M6 6h15l-1.5 9h-12z" />
+                <path d="M3 3h2l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                <circle cx="9" cy="21" r="2"/>
+                <circle cx="20" cy="21" r="2"/>
+            </g>
+
+            <g stroke="var(--blue)" stroke-width="2" class="cart-flowing-line">
+                <path class="path-1" d="M3 3h2l.4 2"/>
+                <path class="path-2" d="M6 6h15l-1.5 9h-12z" />
+                <path class="path-3" d="M3 3h2l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                <circle cx="9" cy="21" r="2"/>
+                <circle cx="20" cy="21" r="2"/>
+            </g>
+
+        </svg>
+    </div>
+    <header>
+        <p><strong>FoodDelivery</strong></p>
+        <div class="theme-toggle">
+            <input type="checkbox" id="theme-checkbox" class="theme-toggle__input"
+                   role="switch" aria-label="Переключить тему" aria-checked="false">
+            <label for="theme-checkbox" class="theme-toggle__label">
+                <span class="theme-toggle__track" aria-hidden="true">
+                    <span class="theme-toggle__thumb"></span>
+                </span>
+                <span class="theme-toggle__text" data-theme-label>Тёмная тема</span>
+            </label>
+        </div>
+        <nav aria-label="Главное меню">
+            <a href="{% url 'home' %}">Главная</a> |
+            <a href="{% url 'slider' %}">Слайдер</a> |
+            <a href="{% url 'products' %}">Товары</a> |
+            <a href="{% url 'cart' %}">Корзина</a> |
+            <a href="{% url 'promocodes' %}">Промокоды</a> |
+            <a href="{% url 'vacancies' %}">Вакансии</a> |
+            <a href="{% url 'about' %}">О компании</a> |
+            <a href="{% url 'news' %}">Новости</a> |
+            <a href="{% url 'store_points' %}">Точки продаж</a> |
+            <a href="{% url 'contacts' %}">Контакты</a> |
+            <a href="{% url 'reviews' %}">Отзывы</a> |
+            <a href="{% url 'faq' %}">FAQ</a>
+
+            {% if user.is_authenticated %}
+            {% if user.is_superuser %}
+            | <a href="{% url 'stats' %}">Аналитика</a> |
+            <a href="{% url 'admin_dashboard' %}">Админ-панель</a>
+            {% endif %}
+
+            {% if user.is_staff and not user.is_superuser %}
+            | <a href="{% url 'employee_dashboard' %}"><b>[Кабинет Сотрудника]</b></a>
+            {% endif %}
+
+            {% if not user.is_superuser and not user.is_staff %}
+            | <a href="{% url 'customer_history' %}">Мои заказы</a>
+            {% endif %}
+
+            | <a href="{% url 'profile' %}">{{ user.username }}</a> |
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <input type="submit" value="Выйти ({{ user.username }})" disabled autocomplete="on" readonly placeholder="Введите пароль" formaction="/draft">
+            </form>
+
+            {% else %}
+            | <a href="{% url 'login' %}">Вход</a> |
+            <a href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <hr>
+
+    <div style="display: flex; gap: 20px;">
+        <aside>
+            <nav aria-label="Боковое меню">
+                <section>
+                    <h3>Категории и Сервисы</h3>
+                    <ul>
+                        <li><a href="{% url 'products' %}">Каталог товаров</a></li>
+                        <li><a href="{% url 'news' %}">Новости и статьи</a></li>
+                        <li><a href="{% url 'promocodes' %}">Акции и скидки</a></li>
+                        <li><a href="{% url 'reviews' %}">Отзывы клиентов</a></li>
+                        <li><a href="{% url 'store_points' %}">Карта точек продаж</a></li>
+                        <li><a href="{% url 'vacancies' %}">Наши вакансии</a></li>
+                        <li><a href="{% url 'about' %}">О сервисе</a></li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Помощь</h3>
+                    <ul>
+                        <li><a href="{% url 'faq' %}">Частые вопросы (FAQ)</a></li>
+                        <li><a href="{% url 'contacts' %}">Обратная связь</a></li>
+                        <li><a href="{% url 'certificate' %}">Сертификат качества</a></li>
+                        <!-- <li><a href="{% static 'mainapp/images/certificate.png' %}" download>Скачать сертификат качества (PDF)</a></li> -->
+                    </ul>
+                </section>
+            </nav>
+
+            <br>
+            <section aria-label="Медиа-информация">
+                <h3>Промо-видео сервиса</h3>
+                <figure>
+                    <video loop autoplay muted controls width="200">
+                        <source src="{% static 'mainapp/video/promo.mp4' %}" type="video/mp4">
+                        Ваш браузер не поддерживает воспроизведение видео.
+                    </video>
+                    <figcaption><small>Презентация доставки</small></figcaption>
+                </figure>
+
+                <h3>Аудиогид</h3>
+                <figure>
+                    <audio controls>
+                        <source src="{% static 'mainapp/audio/guide.mp3' %}" type="audio/mpeg">
+                        Ваш браузер не поддерживает аудио.
+                    </audio>
+                </figure>
+
+                <h3>Карта офиса</h3>
+                <iframe src="https://yandex.ru/map-widget/v1/" width="200" height="150"
+                    title="Карта расположения главного офиса"></iframe>
+            </section>
+        </aside>
+
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+
+    <hr>
+
+    <footer itemscope itemtype="https://schema.org/Organization">
+        <p>
+            © 2026 Служба доставки продуктов <span itemprop="name">FoodDelivery</span>. Все права защищены.<br>
+            Вариант №25. Работает на Django.
+        </p>
+        <hr>
+        <div>
+            <section>
+                <p><b>Текущая дата:</b> <time datetime="{{ current_date_iso }}">{{ current_date_formatted }}</time></p>
+                <p><b>Текущее время:</b> <time>{{ current_time_formatted }}</time></p>
+                <p><b>Ваша таймзона:</b> <code>{{ user_timezone }}</code></p>
+            </section>
+            <section>
+                {{ text_calendar|safe }}
+            </section>
+        </div>
+        <hr>
+    </footer>
+    <script src="{% static 'mainapp/js/theme.js' %}?v=2"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

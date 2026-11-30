@@ -1,0 +1,106 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+{% block content %}
+<article>
+    <section>
+        <figure>
+            <picture>
+                <source srcset="{% static 'mainapp/images/logo-desktop.png' %}" media="(min-width: 1200px)">
+                <img src="{% static 'mainapp/images/logo-mobile.png' %}" alt="Адаптивный логотип компании">
+            </picture>
+        </figure>
+
+        <h2>Акции этой недели</h2>
+        <ul>
+            <li>
+                <figure>
+                    <img src="{% static 'mainapp/images/banner1.png' %}" width="15%" height="auto" alt="Реклама 1">
+                    <figcaption><small>Скидка 20% на все свежие овощи</small></figcaption>
+                </figure>
+            </li>
+            <li>
+                <figure>
+                    <img src="{% static 'mainapp/images/banner2.png' %}" width="15%" height="auto" alt="Реклама 2">
+                    <figcaption><small>Бесплатная доставка от 50 руб.</small></figcaption>
+                </figure>
+            </li>
+        </ul>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Популярные товары</h2>
+        <ul>
+            {% for product in products %}
+            <li>
+                <a href="{% url 'product_detail' product.id %}"><b>{{ product.name }}</b></a> — {{ product.price }} руб.
+            </li>
+            {% empty %}
+            <li>Товары пока не добавлены. <a href="{% url 'products' %}">Перейти в полный каталог</a></li>
+            {% endfor %}
+        </ul>
+        <p><a href="{% url 'products' %}"><button type="button">Смотреть весь каталог</button></a></p>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Свежие новости</h2>
+        {% if last_article %}
+        <blockquote cite="https://example/com">
+            <h3><cite>{{ last_article.title }}</cite></h3>
+            <p><i>{{ last_article.summary|default:last_article.content|truncatewords:20 }}</i></p>
+            <p><a href="{% url 'news' %}">Читать новости полностью →</a></p>
+        </blockquote>
+        {% else %}
+        <p>Новостей пока нет.</p>
+        {% endif %}
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Наши партнеры</h2>
+<table>
+    <caption>Список компаний-партнеров</caption>
+    <thead>
+        <tr>
+            <th scope="col" id="col-logo">Логотип</th>
+            <th scope="col" id="col-company">Компания</th>
+            <th scope="col" id="col-website">Сайт</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for partner in partners %}
+        <tr>
+            <td headers="col-logo">
+                {% if partner.logo %}
+                <img src="{{ partner.logo.url }}" alt="Логотип {{ partner.name }}" width="100">
+                {% else %}
+                <span>Нет лого</span>
+                {% endif %}
+            </td>
+            <td headers="col-company"><strong>{{ partner.name }}</strong></td>
+            <td headers="col-website"><a href="{{ partner.website }}" target="_blank">Перейти на сайт</a></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">Информация о партнерах появится в ближайшее время.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+    </section>
+</article>
+<div class="scene" aria-hidden="true">
+    <div class="cloud"></div>
+    <div class="basket"></div>
+    <div class="product p1">🍎</div>
+    <div class="product p2">🍞</div>
+    <div class="product p3">🥛</div>
+    <div class="product p4">🥕</div>
+    <div class="ground"></div>
+    <div class="house"></div>
+</div>
+{% endblock %}

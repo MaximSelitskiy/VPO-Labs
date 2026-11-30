@@ -1,0 +1,59 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}Корзина заказа - FoodDelivery{% endblock %}
+
+{% block content %}
+<section>
+    <h1>Ваша корзина</h1>
+    {% if items %}
+    <table>
+        <caption>Товары в вашей корзине</caption>
+        <thead>
+            <tr>
+                <th scope="col">Товар</th>
+                <th scope="col">Цена</th>
+                <th scope="col">Количество</th>
+                <th scope="col">Сумма</th>
+                <th scope="col">Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td><b>{{ item.product.name }}</b></td>
+                <td>{{ item.product.price }} руб.</td>
+                <td>
+                    <form method="post" action="{% url 'update_cart' item.id %}">
+                        {% csrf_token %}
+                        <button type="submit" name="action" value="decrease">-</button>
+                        <span>{{ item.quantity }}</span>
+                        <button type="submit" name="action" value="increase">+</button>
+                    </form>
+                </td>
+                <td>{{ item.total_price }} руб.</td>
+                <td>
+                    <a href="{% url 'remove_from_cart' item.id %}">
+                        <button type="button">Удалить</button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <th scope="row" rowspan="3">Итого к оплате:</th>
+                <td colspan="2"><mark><b>{{ total }} руб.</b></mark></td>
+            </tr>
+        </tfoot>
+    </table>
+    <br>
+    <p>
+        <a href="{% url 'checkout' %}">
+            <button type="button"><b>Оформить заказ</b></button>
+        </a>
+    </p>
+    {% else %}
+    <p>Ваша корзина пока пуста. <a href="{% url 'products' %}">Перейти в каталог товаров</a>.</p>
+    {% endif %}
+</section>
+{% endblock %}

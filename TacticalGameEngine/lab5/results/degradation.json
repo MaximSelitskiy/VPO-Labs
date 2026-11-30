@@ -1,0 +1,13 @@
+{
+  "p95_limit_ms": 100.0,
+  "error_limit_pct": 1.0,
+  "first_degraded_stage": "stress_80u",
+  "degradation_users": 80,
+  "reason": "aggregate p95 120.0 ms > 100 ms",
+  "first_degraded_operation_stage": "stress_60u",
+  "degradation_operation_users": 60,
+  "operation_reason": "render p95 130.0 ms > 100 ms",
+  "throughput_plateau_start_stage": "stress_60u",
+  "throughput_plateau_start_users": 60,
+  "throughput_peak_rps": 1847.7938168151156
+}

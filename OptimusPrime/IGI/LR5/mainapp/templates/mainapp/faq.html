@@ -1,0 +1,24 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}Часто задаваемые вопросы - FoodDelivery{% endblock %}
+
+{% block content %}
+<section>
+    <h1>Словарь терминов и часто задаваемые вопросы</h1>
+    <p>Не нашли ответ на свой вопрос? Обратитесь в нашу службу поддержки.</p>
+    <hr>
+
+    {% for faq in faqs %}
+    <details>
+        <summary><b>{{ faq.question }}</b></summary>
+        <p>{{ faq.answer|linebreaks }}</p>
+        <p>
+            <small>Дата добавления: <time datetime="{{ faq.added_at|date:'Y-m-d' }}">{{ faq.added_at|date:"d.m.Y" }}</time></small>
+        </p>
+    </details>
+    <br>
+    {% empty %}
+    <p>Раздел FAQ пока не заполнен.</p>
+    {% endfor %}
+</section>
+{% endblock %}

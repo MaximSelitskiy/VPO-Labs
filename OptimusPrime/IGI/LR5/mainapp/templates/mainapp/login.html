@@ -1,0 +1,40 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}Вход в систему - FoodDelivery{% endblock %}
+
+{% block content %}
+<section>
+    <h1>Войти в аккаунт</h1>
+    <p>Введите свои данные для доступа к сервису</p>
+    
+    <hr>
+    
+    <form method="post">
+        {% csrf_token %}
+        <fieldset>
+            <legend><b>Авторизация</b></legend>
+            <p>
+                <label for="id_username">Имя пользователя:</label><br>
+                <input type="text" id="id_username" name="username" required>
+            </p>
+
+            <p>
+                <label for="id_password">Пароль:</label><br>
+                <input type="password" id="id_password" name="password" required>
+            </p>
+
+            {% if form.errors %}
+                <p><strong>Ошибка: Неверное имя пользователя или пароль.</strong></p>
+            {% endif %}
+
+            <p>
+                <button type="submit">Авторизоваться</button>
+            </p>
+        </fieldset>
+    </form>
+
+    <hr>
+    
+    <p>Еще не зарегистрированы? <a href="{% url 'register' %}">Создать аккаунт</a></p>
+</section>
+{% endblock %}

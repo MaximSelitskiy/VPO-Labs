@@ -1,0 +1,67 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}Каталог продуктов - FoodDelivery{% endblock %}
+
+{% block content %}
+<section>
+    <h1>Каталог продуктов</h1>
+    <p>Свежие и качественные товары с доставкой до вашей двери</p>
+
+    {% if user.is_superuser %}
+    <p><a href="/admin/mainapp/product/add/" target="_blank"><b>[+] Добавить новый товар (Админка)</b></a></p>
+    {% endif %}
+
+    <hr>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p><b>{{ message }}</b></p>
+        {% endfor %}
+        <hr>
+    {% endif %}
+
+    <table>
+        <caption>Каталог товаров доступных для заказа</caption>
+        <thead>
+            <tr>
+                <th scope="col">Изображение</th>
+                <th scope="col">Название товара</th>
+                <th scope="col">Цена</th>
+                <th scope="col">Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" width="120" height="120">
+                    {% else %}
+                        <small>Нет фото</small>
+                    {% endif %}
+                </td>
+                <td>
+                    <h3><a href="{% url 'product_detail' product.id %}">{{ product.name }}</a></h3>
+                    {% if user.is_superuser %}
+                        <p><small><a href="/admin/mainapp/product/{{ product.id }}/change/" target="_blank">[Редактировать в админке]</a></small></p>
+                    {% endif %}
+                </td>
+                <td>
+                    <b>{{ product.price }} руб</b> / {{ product.unit|default:"шт." }}
+                </td>
+                <td>
+                    <form method="post" action="{% url 'add_to_cart' product.id %}">
+                        {% csrf_token %}
+                        <button type="submit"><b>Добавить в корзину 🛒</b></button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">Каталог товаров временно пуст.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

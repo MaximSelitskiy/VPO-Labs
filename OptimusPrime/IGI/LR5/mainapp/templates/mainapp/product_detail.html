@@ -1,0 +1,48 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}{{ product.name }} - FoodDelivery{% endblock %}
+
+{% block content %}
+<article itemscope itemtype="https://schema.org/Product">
+    <header>
+        <h1 itemprop="name">{{ product.name }}</h1>
+        <nav aria-label="Возврат в каталог">
+            <p><a href="{% url 'products' %}">← Вернуться в каталог</a></p>
+        </nav>
+    </header>
+    <hr>
+
+    <section>
+        <figure>
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" width="250" itemprop="image">
+            {% else %}
+                <figcaption><small>Нет фото</small></figcaption>
+            {% endif %}
+        </figure>
+        
+        <section itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+            <h2>
+                Цена: <span itemprop="price">{{ product.price }}</span> руб. / {{ product.unit|default:"шт." }}
+                <meta itemprop="priceCurrency" content="RUB">
+                <link itemprop="availability" href="https://schema.org/InStock" />
+            </h2>
+        </section>
+
+        <section>
+            <h3>Описание:</h3>
+            <div itemprop="description">
+                {{ product.description|default:"Описание отсутствует."|linebreaks }}
+            </div>
+        </section>
+        
+        <br>
+        <section aria-label="Добавление товара">
+            <form method="post" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <button type="submit"><b>Добавить в корзину 🛒</b></button>
+            </form>
+        </section>
+    </section>
+</article>
+{% endblock %}

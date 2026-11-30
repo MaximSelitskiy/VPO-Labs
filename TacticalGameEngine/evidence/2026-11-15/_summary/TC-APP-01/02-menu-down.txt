@@ -1,0 +1,23 @@
+
+
+
+
+               ╭ EDITOR MENU ───────────────────────────────────╮
+               │Use Up/Down arrows to navigate, Enter to select.│
+               ├────────────────────────────────────────────────┤
+               │  Create Unit                                   │
+               │> Manage Inventory(Create Item)                 │
+               │  Resize Map                                    │
+               │  Place Unit                                    │
+               │  Give Item to Unit                             │
+               │  Save Project to JSON                          │
+               │  Load Project from JSON                        │
+               │  Run Simulation                                │
+               │  Exit App                                      │
+               ├────────────────────────────────────────────────┤
+               │Status: Ready                                   │
+               ╰────────────────────────────────────────────────╯
+
+
+
+

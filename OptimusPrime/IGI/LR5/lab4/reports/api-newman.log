@@ -1,0 +1,243 @@
+(node:50902) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+OptimusPrime IGI LR5 — lab4
+
+❏ 00. Публичные страницы и негативные проверки
+↳ GET /login/ — получить CSRF
+  GET http://127.0.0.1:8001/login/ [200 OK, 9.97kB, 41ms]
+  ✓  GET /login/ возвращает 200
+  ✓  форма авторизации присутствует
+  ✓  CSRF cookie установлен
+
+↳ POST /login/ — неверный пароль
+  POST http://127.0.0.1:8001/login/ [200 OK, 10.1kB, 352ms]
+  ✓  неверный пароль не авторизует (200 + ошибка)
+
+↳ POST /login/ — без CSRF
+  POST http://127.0.0.1:8001/login/ [403 Forbidden, 2.84kB, 49ms]
+  ✓  без CSRF возвращается 403
+
+↳ GET /profile/ — без авторизации
+  GET http://localhost:8001/profile/ [302 Found, 332B, 12ms]
+  ✓  без авторизации возвращается 302
+  ✓  редирект ведёт на /login/
+
+↳ GET /panel/ — без авторизации
+  GET http://localhost:8001/panel/ [302 Found, 330B, 44ms]
+  ✓  без авторизации возвращается 302
+  ✓  редирект ведёт на /login/
+
+↳ GET /stats/ — без авторизации
+  GET http://localhost:8001/stats/ [302 Found, 330B, 46ms]
+  ✓  без авторизации возвращается 302
+  ✓  редирект ведёт на /login/
+
+↳ GET /employee-panel/ — без авторизации
+  GET http://localhost:8001/employee-panel/ [302 Found, 339B, 46ms]
+  ✓  без авторизации возвращается 302
+  ✓  редирект ведёт на /login/
+
+↳ GET /control-panel/ — без авторизации
+  GET http://localhost:8001/control-panel/ [302 Found, 338B, 45ms]
+  ✓  без авторизации возвращается 302
+  ✓  редирект ведёт на /login/
+
+↳ GET /nonexistent/ — несуществующий маршрут
+  GET http://localhost:8001/nonexistent/ [404 Not Found, 14.42kB, 50ms]
+  ✓  несуществующий маршрут возвращает 404
+
+↳ GET /product/999999/ — несуществующий товар
+  GET http://localhost:8001/product/999999/ [404 Not Found, 12.29kB, 53ms]
+  ✓  несуществующий товар возвращает 404
+
+❏ 01. Авторизация и связывание сессии
+↳ GET /login/ — обновить CSRF перед входом
+  GET http://127.0.0.1:8001/login/ [200 OK, 9.97kB, 13ms]
+  ✓  CSRF cookie установлен
+
+↳ POST /login/ — валидные учётные данные
+  POST http://127.0.0.1:8001/login/ [302 Found, 710B, 402ms]
+  ✓  POST /login/ возвращает 302
+  ✓  редирект ведёт на /profile/
+  ✓  сессионный cookie sessionid выдан
+
+↳ GET /profile/ — с сессией
+  GET http://127.0.0.1:8001/profile/ [200 OK, 10.69kB, 51ms]
+  ✓  GET /profile/ с сессией возвращает 200
+  ✓  в профиле отображается пользователь
+  ✓  сессионный cookie отправлен
+
+↳ GET /panel/ — с сессией суперпользователя
+  GET http://127.0.0.1:8001/panel/ [200 OK, 20.2kB, 66ms]
+  ✓  GET /panel/ возвращает 200
+  ✓  панель управления отображается
+
+↳ GET /stats/ — с сессией
+  GET http://127.0.0.1:8001/stats/ [200 OK, 59.54kB, 473ms]
+  ✓  GET /stats/ возвращает 200
+  ✓  страница аналитики отображается
+
+❏ 02. Каталог, новости и информационные страницы
+↳ GET /products/ — каталог
+  GET http://127.0.0.1:8001/products/ [200 OK, 11.13kB, 51ms]
+  ✓  GET /products/ возвращает 200
+  ✓  каталог содержит товар
+  ✓  CSRF cookie установлен
+
+↳ GET /product/{{product_id}}/ — карточка товара
+  GET http://127.0.0.1:8001/product/7/ [200 OK, 10.76kB, 50ms]
+  ✓  карточка товара возвращает 200
+  ✓  карточка содержит название товара
+
+↳ GET /news/ — новости
+  GET http://127.0.0.1:8001/news/ [200 OK, 13.66kB, 52ms]
+  ✓  GET /news/ возвращает 200
+  ✓  список новостей отображается
+
+↳ GET /contacts/ — сотрудники
+  GET http://127.0.0.1:8001/contacts/ [200 OK, 46.01kB, 56ms]
+  ✓  GET /contacts/ возвращает 200
+  ✓  таблица сотрудников отображается
+
+↳ GET /faq/ — FAQ
+  GET http://127.0.0.1:8001/faq/ [200 OK, 10.19kB, 50ms]
+  ✓  GET /faq/ возвращает 200
+
+↳ GET /reviews/ — отзывы
+  GET http://127.0.0.1:8001/reviews/ [200 OK, 14.28kB, 55ms]
+  ✓  GET /reviews/ возвращает 200
+  ✓  страница отзывов отображается
+
+↳ GET /cart/ — корзина
+  GET http://127.0.0.1:8001/cart/ [200 OK, 9.48kB, 50ms]
+  ✓  GET /cart/ возвращает 200
+  ✓  корзина отображается
+
+❏ 03. Корзина, checkout и известные дефекты
+↳ POST /cart/add/{{product_id}}/ — добавить товар
+  POST http://127.0.0.1:8001/cart/add/7/ [500 Internal Server Error, 87.14kB, 38ms]
+  1. позитив: добавление в корзину возвращает 302
+  ✓  дефект зафиксирован: сейчас возвращается 500 (NoReverseMatch cart_view)
+
+↳ GET /cart/ — извлечь id позиции
+  GET http://127.0.0.1:8001/cart/ [200 OK, 11.03kB, 51ms]
+  ✓  GET /cart/ возвращает 200
+  ✓  в корзине есть добавленный товар
+  ✓  id позиции корзины извлечён
+
+↳ POST /cart/update/{{cart_item_id}}/ — изменить количество
+  POST http://127.0.0.1:8001/cart/update/3/ [500 Internal Server Error, 86.91kB, 37ms]
+  2. позитив: изменение корзины возвращает 302
+  ✓  дефект зафиксирован: сейчас возвращается 500
+
+↳ GET /cart/remove/{{cart_item_id}}/ — удалить позицию
+  GET http://127.0.0.1:8001/cart/remove/3/ [500 Internal Server Error, 86.02kB, 33ms]
+  3. позитив: удаление возвращает 302
+  ✓  дефект зафиксирован: сейчас возвращается 500
+
+↳ GET /checkout/ — страница оформления
+  GET http://127.0.0.1:8001/checkout/ [500 Internal Server Error, 81kB, 28ms]
+  4. позитив: /checkout/ возвращает 200
+  ✓  дефект зафиксирован: сейчас 500 (нет checkout.html)
+
+↳ GET /privacy/ — политика конфиденциальности
+  GET http://127.0.0.1:8001/privacy/ [500 Internal Server Error, 81.01kB, 28ms]
+  5. позитив: /privacy/ возвращает 200
+  ✓  дефект зафиксирован: сейчас 500 (нет privacy.html)
+
+↳ GET /control-panel/ — панель администратора
+  GET http://127.0.0.1:8001/control-panel/ [500 Internal Server Error, 87.6kB, 31ms]
+  6. позитив: /control-panel/ возвращает 200
+  ✓  дефект зафиксирован: сейчас 500 (нет onsite_admin.html)
+
+❏ 04. JSON /contacts/ и отзывы
+↳ GET /contacts/ — обновить CSRF
+  GET http://127.0.0.1:8001/contacts/ [200 OK, 46.01kB, 56ms]
+  ✓  CSRF cookie установлен
+
+↳ POST /contacts/ — валидный сотрудник (JSON)
+  POST http://127.0.0.1:8001/contacts/ (node:50902) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+[200 OK, 753B, 59ms]
+  ✓  POST /contacts/ возвращает 200
+  ✓  ответ ok=true
+  ✓  структура employee содержит поля
+
+↳ POST /contacts/ — невалидные данные
+  POST http://127.0.0.1:8001/contacts/ [400 Bad Request, 549B, 45ms]
+  ✓  невалидные данные возвращают 400
+  ✓  ответ ok=false
+  ✓  ошибки содержат поля формы
+
+↳ POST /contacts/ — без CSRF
+  POST http://127.0.0.1:8001/contacts/ [403 Forbidden, 2.84kB, 46ms]
+  ✓  без CSRF возвращается 403
+
+↳ POST /reviews/ — добавить отзыв
+  POST http://127.0.0.1:8001/reviews/ [302 Found, 319B, 52ms]
+  ✓  POST /reviews/ возвращает 302
+  ✓  редирект ведёт на /profile/
+
+❏ 05. Выход из сессии
+↳ POST /logout/ — выход
+  POST http://127.0.0.1:8001/logout/ [302 Found, 521B, 52ms]
+  ✓  POST /logout/ возвращает 302
+  ✓  редирект ведёт на главную
+
+↳ GET /profile/ — после выхода
+  GET http://127.0.0.1:8001/profile/ [302 Found, 332B, 45ms]
+  ✓  без авторизации возвращается 302
+  ✓  редирект ведёт на /login/
+
+┌─────────────────────────┬────────────────────┬───────────────────┐
+│                         │           executed │            failed │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              iterations │                  1 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│                requests │                 36 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│            test-scripts │                 36 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│      prerequest-scripts │                  0 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              assertions │                 71 │                 6 │
+├─────────────────────────┴────────────────────┴───────────────────┤
+│ total run duration: 3.4s                                         │
+├──────────────────────────────────────────────────────────────────┤
+│ total data received: 825.98kB (approx)                           │
+├──────────────────────────────────────────────────────────────────┤
+│ average response time: 75ms [min: 12ms, max: 473ms, s.d.: 102ms] │
+└──────────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                                                                         [39m
+[90m    [39m[90m                [39m[90m                                                                                                                [39m
+ 1.  AssertionError  позитив: добавление в корзину возвращает 302                                                                   
+                     expected response to have status code 302 but got 500                                                          
+                     at assertion:0 in test-script                                                                                  
+                     inside "03. Корзина, checkout и известные дефекты / POST /cart/add/{{product_id}}/ — добавить товар"           
+[90m    [39m[90m                [39m[90m                                                                                                                [39m
+ 2.  AssertionError  позитив: изменение корзины возвращает 302                                                                      
+                     expected response to have status code 302 but got 500                                                          
+                     at assertion:0 in test-script                                                                                  
+                     inside "03. Корзина, checkout и известные дефекты / POST /cart/update/{{cart_item_id}}/ — изменить количество" 
+[90m    [39m[90m                [39m[90m                                                                                                                [39m
+ 3.  AssertionError  позитив: удаление возвращает 302                                                                               
+                     expected response to have status code 302 but got 500                                                          
+                     at assertion:0 in test-script                                                                                  
+                     inside "03. Корзина, checkout и известные дефекты / GET /cart/remove/{{cart_item_id}}/ — удалить позицию"      
+[90m    [39m[90m                [39m[90m                                                                                                                [39m
+ 4.  AssertionError  позитив: /checkout/ возвращает 200                                                                             
+                     expected response to have status code 200 but got 500                                                          
+                     at assertion:0 in test-script                                                                                  
+                     inside "03. Корзина, checkout и известные дефекты / GET /checkout/ — страница оформления"                      
+[90m    [39m[90m                [39m[90m                                                                                                                [39m
+ 5.  AssertionError  позитив: /privacy/ возвращает 200                                                                              
+                     expected response to have status code 200 but got 500                                                          
+                     at assertion:0 in test-script                                                                                  
+                     inside "03. Корзина, checkout и известные дефекты / GET /privacy/ — политика конфиденциальности"               
+[90m    [39m[90m                [39m[90m                                                                                                                [39m
+ 6.  AssertionError  позитив: /control-panel/ возвращает 200                                                                        
+                     expected response to have status code 200 but got 500                                                          
+                     at assertion:0 in test-script                                                                                  
+                     inside "03. Корзина, checkout и известные дефекты / GET /control-panel/ — панель администратора"               

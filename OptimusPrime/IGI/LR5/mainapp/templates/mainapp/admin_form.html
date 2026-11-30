@@ -1,0 +1,39 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<nav>
+    <a href="{% url 'admin_dashboard' %}">&lt;&lt; Вернуться в панель управления</a>
+</nav>
+
+<section>
+    <h2><b>{{ title }}</b></h2>
+
+    <form method="post" action="" enctype="multipart/form-data" name="smth" autocomplete="on" target="_blank" novalidate accept-charset="UTF-8">
+        {% csrf_token %}
+
+        {% for field in form %}
+        <p>
+            <label>
+                <b>{{ field.label }}:</b><br>
+                {{ field }}
+            </label>
+            {% if field.errors %}
+            <br>
+            <small>{{ field.errors.0 }}</small>
+            {% endif %}
+        </p>
+        {% endfor %}
+
+        <hr>
+
+        <p>
+            <input type="submit" value="Сохранить изменения">
+            <a href="{% url 'admin_dashboard' %}">
+                <input type="button" value="Отмена">
+            </a>
+        </p>
+    </form>
+</section>
+{% endblock %}

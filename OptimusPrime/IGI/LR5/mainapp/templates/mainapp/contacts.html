@@ -1,0 +1,204 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block title %}Контакты — сотрудники FoodDelivery{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'mainapp/css/contacts.css' %}?v=1">
+{% endblock %}
+
+{% block content %}
+<section class="contacts-page" id="contacts-page">
+    <header class="contacts-page__header">
+        <h1>Наши сотрудники</h1>
+        <p>
+            В таблице собрана информация о сотрудниках службы доставки: ФИО, фото,
+            обязанности, телефон и электронная почта. Данные загружаются из базы
+            данных. Строки можно сортировать, фильтровать и выбирать для премирования.
+        </p>
+    </header>
+
+    <div class="contacts-toolbar">
+        <button type="button" id="toggle-add-form" class="button-primary"
+                aria-expanded="{% if form.errors %}true{% else %}false{% endif %}"
+                aria-controls="add-employee-panel">
+            Добавить сотрудника
+        </button>
+        <button type="button" id="bonus-button" class="button-primary">Премировать</button>
+        <span id="selection-count" class="selection-count">Выбрано: 0</span>
+    </div>
+
+    <div id="add-employee-panel" class="employee-form-panel" {% if not form.errors %}hidden{% endif %}>
+        <h2>Добавление сотрудника</h2>
+        <form id="employee-add-form" method="post" action="{% url 'contacts' %}"
+              enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <div class="employee-form__grid">
+                <div class="employee-form__field">
+                    <label for="id_full_name">ФИО *</label>
+                    {{ form.full_name }}
+                    {{ form.full_name.errors }}
+                </div>
+
+                <div class="employee-form__field">
+                    <label for="id_photo">Фото *</label>
+                    {{ form.photo }}
+                    {{ form.photo.errors }}
+                </div>
+
+                <div class="employee-form__field employee-form__field--wide">
+                    <label for="id_description">Описание выполняемых работ *</label>
+                    {{ form.description }}
+                    {{ form.description.errors }}
+                </div>
+
+                <div class="employee-form__field">
+                    <label for="id_phone">Телефон *</label>
+                    {{ form.phone }}
+                    <small class="employee-form__hint">
+                        Например: 80291112233, 8 (029) 1112233,
+                        +375 (29) 111-22-33, +375 (29) 111 22 33.
+                    </small>
+                    {{ form.phone.errors }}
+                </div>
+
+                <div class="employee-form__field">
+                    <label for="id_email">Электронная почта *</label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+
+                <div class="employee-form__field employee-form__field--wide">
+                    <label for="id_website">Сайт (URL) *</label>
+                    {{ form.website }}
+                    <small class="employee-form__hint">
+                        URL должен начинаться с http:// или https:// и заканчиваться
+                        на .php или .html. Например: https://fooddelivery.by/team/ivanov.html
+                    </small>
+                    {{ form.website.errors }}
+                </div>
+            </div>
+
+            <div class="employee-form__actions">
+                <button type="submit" id="add-employee-submit" disabled>Добавить в таблицу</button>
+                <button type="button" id="cancel-add-form" class="button-secondary">Отмена</button>
+            </div>
+        </form>
+    </div>
+
+    <p id="employee-form-message" class="employee-form-message" role="status" aria-live="polite"></p>
+
+    <form id="employee-filter-form" class="contacts-filter" role="search">
+        <label for="employee-search">Поиск по таблице:</label>
+        <input type="search" id="employee-search" name="q"
+               placeholder="ФИО, обязанности, телефон, почта, сайт" autocomplete="off">
+        <button type="submit" id="employee-search-button">Найти</button>
+        <button type="button" id="employee-reset-button" class="button-secondary">Сбросить</button>
+    </form>
+
+    <div class="contacts-table-wrapper">
+        <table id="employees-table" class="employees-table">
+            <caption>Сотрудники службы доставки FoodDelivery</caption>
+            <thead>
+                <tr>
+                    <th scope="col" class="employees-table__select">
+                        <input type="checkbox" id="select-all-employees"
+                               aria-label="Выбрать всех сотрудников">
+                    </th>
+                    <th scope="col" data-sort-key="full_name" aria-sort="none">
+                        <button type="button" class="sort-button" data-sort-key="full_name">
+                            ФИО <span class="sort-indicator" aria-hidden="true">↕</span>
+                        </button>
+                    </th>
+                    <th scope="col" class="employees-table__photo">Фото</th>
+                    <th scope="col" data-sort-key="description" aria-sort="none">
+                        <button type="button" class="sort-button" data-sort-key="description">
+                            Обязанности <span class="sort-indicator" aria-hidden="true">↕</span>
+                        </button>
+                    </th>
+                    <th scope="col" data-sort-key="phone" aria-sort="none">
+                        <button type="button" class="sort-button" data-sort-key="phone">
+                            Телефон <span class="sort-indicator" aria-hidden="true">↕</span>
+                        </button>
+                    </th>
+                    <th scope="col" data-sort-key="email" aria-sort="none">
+                        <button type="button" class="sort-button" data-sort-key="email">
+                            Почта <span class="sort-indicator" aria-hidden="true">↕</span>
+                        </button>
+                    </th>
+                </tr>
+            </thead>
+            <tbody id="employees-tbody">
+                {% for emp in employees %}
+                <tr class="employee-row"
+                    data-employee-id="{{ emp.id }}"
+                    data-full-name="{{ emp.display_name }}"
+                    data-description="{{ emp.description }}"
+                    data-phone="{{ emp.phone }}"
+                    data-email="{{ emp.email }}"
+                    data-website="{{ emp.website }}"
+                    data-photo-url="{% if emp.photo %}{{ emp.photo.url }}{% endif %}"
+                    data-initials="{{ emp.initials }}">
+                    <td class="employee-select-cell">
+                        <input type="checkbox" class="employee-checkbox" value="{{ emp.id }}"
+                               aria-label="Выбрать сотрудника {{ emp.display_name }}">
+                    </td>
+                    <td data-field="full_name">{{ emp.display_name }}</td>
+                    <td data-field="photo" class="employee-photo-cell">
+                        {% if emp.photo %}
+                        <img src="{{ emp.photo.url }}" alt="Фото сотрудника {{ emp.display_name }}"
+                             class="employee-photo" loading="lazy" width="56" height="56">
+                        {% else %}
+                        <span class="employee-avatar-placeholder" aria-hidden="true">{{ emp.initials }}</span>
+                        {% endif %}
+                    </td>
+                    <td data-field="description">{{ emp.description }}</td>
+                    <td data-field="phone">{{ emp.phone }}</td>
+                    <td data-field="email">
+                        <a href="mailto:{{ emp.email }}">{{ emp.email }}</a>
+                    </td>
+                </tr>
+                {% endfor %}
+                <tr id="employees-empty-row" hidden>
+                    <td colspan="6">Сотрудники не найдены. Измените условие поиска.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p id="employees-status" class="employees-status" aria-live="polite"></p>
+    <nav id="employees-pagination" class="employees-pagination"
+         aria-label="Постраничная навигация по сотрудникам"></nav>
+
+    <section id="employee-details" class="employee-details" hidden
+             aria-labelledby="employee-details-title">
+        <div class="employee-details__header">
+            <h2 id="employee-details-title">Информация о сотруднике</h2>
+            <button type="button" id="employee-details-close" class="button-secondary">Скрыть</button>
+        </div>
+        <div class="employee-details__body">
+            <div id="employee-details-photo" class="employee-details__photo"></div>
+            <dl class="employee-details__list">
+                <dt>ФИО</dt>
+                <dd id="employee-details-name"></dd>
+                <dt>Обязанности</dt>
+                <dd id="employee-details-description"></dd>
+                <dt>Телефон</dt>
+                <dd id="employee-details-phone"></dd>
+                <dt>Почта</dt>
+                <dd id="employee-details-email"></dd>
+                <dt>Сайт</dt>
+                <dd id="employee-details-website"></dd>
+            </dl>
+        </div>
+    </section>
+
+    <section id="bonus-result" class="bonus-result" role="status" aria-live="polite" hidden></section>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'mainapp/js/contacts.js' %}?v=1"></script>
+{% endblock %}

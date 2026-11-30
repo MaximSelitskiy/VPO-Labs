@@ -1,0 +1,87 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}Рабочее место сотрудника{% endblock %}
+
+{% block content %}
+<section>
+    <h1>Кабинет сотрудника: {{ user.get_full_name|default:user.username }}</h1>
+    <p>Добро пожаловать в систему обработки заказов.</p>
+    
+    <hr>
+
+    <aside>
+        <h3>Ваши личные показатели продаж:</h3>
+        <ul>
+            <li>Всего закреплено заказов: <b>{{ orders.count }} шт.</b></li>
+            <li>Общая сумма ваших продаж: <b><u>{{ sales_total }} руб.</u></b></li>
+            <li>Уникальных клиентов на обслуживании: <b>{{ clients|length }} чел.</b></li>
+        </ul>
+    </aside>
+
+    <br>
+
+    <section>
+        <h3>Клиенты, с которыми вы работаете</h3>
+        <table>
+            <caption>Закрепленные за сотрудником клиенты</caption>
+            <thead>
+                <tr>
+                    <th scope="col">ФИО Клиента</th>
+                    <th scope="col">Телефон</th>
+                    <th scope="col">Дата рождения</th>
+                    <th scope="col">Адрес доставки</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for client in clients %}
+                <tr>
+                    <td><b>{{ client.fio|default:"Имя не указано" }}</b></td>
+                    <td>{{ client.phone|default:"Нет телефона" }}</td>
+                    <td>{{ client.birth_date|date:"d/m/Y" }}</td>
+                    <td>{{ client.address|default:"Не указан" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">У вас пока нет активных клиентов.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <br>
+
+    <section>
+        <h3>Ваши активные заказы в обработке</h3>
+        <table>
+            <caption>Активные заказы сотрудника</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Номер заказа</th>
+                    <th scope="col">Покупатель</th>
+                    <th scope="col">Дата поступления</th>
+                    <th scope="col">Сумма заказа</th>
+                    <th scope="col">Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>#{{ order.id }}</td>
+                    <td>{{ order.client.user.username }}</td>
+                    <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+                    <td><b>{{ order.total_price }} руб.</b></td>
+                    <td>
+                        <a href="{% url 'admin_edit' 'order' order.id %}"><button type="button">Обработать заказ</button></a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">Новые или незавершенные заказы отсутствуют.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}Отзывы клиентов - FoodDelivery{% endblock %}
+
+{% block content %}
+<section>
+    <h1>Отзывы о сервисе</h1>
+    <p>Мнения наших клиентов о скорости доставки и качестве товаров</p>
+
+    <hr>
+
+    <section>
+        <h2>Оставить свой отзыв</h2>
+        
+        {% if user.is_authenticated %}
+            <form method="post">
+                {% csrf_token %}
+                <fieldset>
+                    <legend><strong>Ваш отзыв</strong></legend>
+                    
+                    <p>
+                        <label for="rating-select"><b>Оценка:</b></label><br>
+                        <select id="rating-select" name="rating">
+                            <option value="5">★★★★★ (5 звезд)</option>
+                            <option value="4">★★★★☆ (4 звезды)</option>
+                            <option value="3">★★★☆☆ (3 звезды)</option>
+                            <option value="2">★★☆☆☆ (2 звезды)</option>
+                            <option value="1">★☆☆☆☆ (1 звезда)</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="review-text"><b>Текст отзыва:</b></label><br>
+                        <textarea id="review-text" spellcheck="true" name="text" rows="4" cols="50" required placeholder="Напишите пару слов о нашем сервисе..."></textarea>
+                    </p>
+
+                    <button type="submit"><b>Отправить отзыв</b></button>
+                </fieldset>
+            </form>
+        {% else %}
+            <p>Чтобы оставить отзыв, пожалуйста, <a href="{% url 'login' %}">войдите в систему</a>.</p>
+        {% endif %}
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Все отзывы</h2>
+        {% for review in reviews %}
+            <article>
+                <p>
+                    <strong>{{ review.user.username }}</strong> — 
+                    <small><time datetime="{{ review.created_at|date:'Y-m-d\TH:i' }}">{{ review.created_at|date:"d.m.Y в H:i" }}</time></small>
+                </p>
+                <p>
+                    <b>Оценка:</b> 
+                    {% if review.rating == 5 %}★★★★★{% elif review.rating == 4 %}★★★★☆{% elif review.rating == 3 %}★★★☆☆{% elif review.rating == 2 %}★★☆☆☆{% else %}★☆☆☆☆{% endif %}
+                </p>
+                <p>{{ review.text|linebreaks }}</p>
+            </article>
+            <br>
+        {% empty %}
+            <p>Отзывов пока нет. Будьте первым, кто оставит отзыв!</p>
+        {% endfor %}
+    </section>
+</section>
+{% endblock %}

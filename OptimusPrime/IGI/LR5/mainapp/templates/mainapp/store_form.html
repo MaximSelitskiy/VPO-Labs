@@ -1,0 +1,17 @@
+{% extends 'mainapp/base.html' %}
+{% block content %}
+<section>
+    <header>
+        <h2>{{ title }}</h2>
+    </header>
+    <hr>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <p>
+            <button type="submit">Сохранить изменения</button>
+            <a href="{% url 'store_points' %}">Отмена</a>
+        </p>
+    </form>
+</section>
+{% endblock %}

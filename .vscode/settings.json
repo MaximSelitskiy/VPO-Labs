@@ -1,0 +1,8 @@
+{
+    "cmake.sourceDirectory": "${workspaceFolder}/TacticalGameEngine",
+    "cmake.buildDirectory": "${workspaceFolder}/TacticalGameEngine/build",
+    "cmake.exportCompileCommandsFile": true,
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/TacticalGameEngine/build/compile_commands.json",
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "C_Cpp.intelliSenseEngine": "disabled"
+}

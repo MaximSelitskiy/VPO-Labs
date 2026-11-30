@@ -1,0 +1,898 @@
+===== /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/runtime/game-engine.cpp
+45 warnings generated.
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/runtime/../models/map.h:25:25: warning: 2 adjacent parameters of 'Map' of similar type ('short') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   25 |                 Map(std::string name, short width, short height)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/runtime/../models/map.h:25:31: note: the first parameter in the range is 'width'
+   25 |                 Map(std::string name, short width, short height)
+      |                                             ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/runtime/../models/map.h:25:44: note: the last parameter in the range is 'height'
+   25 |                 Map(std::string name, short width, short height)
+      |                                                          ^~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/runtime/../models/project.h:34:108: warning: parameter 'logger' of type 'std::shared_ptr<Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    6 |                 Project(std::string name, std::shared_ptr<Interfaces::ILogger> logger) : name_(std::move(name)), logger_(logger)
+      |                                                                                                                          ^     
+      |                                                                                                                          std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/runtime/../models/project.h:56:44: warning: parameter 'name' of type 'std::string' (aka 'basic_string<char>') is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   56 |                 void setName(std::string name) { name_ = name; }
+      |                                                          ^   
+      |                                                          std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/runtime/../models/project.h:65:32: warning: the parameter 'new_unit_type' of type 'std::string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   65 |                 void addUnitType(std::string new_unit_type)
+      |                                              ^
+      |                                  const      &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/runtime/../models/project.h:71:32: warning: the parameter 'new_item_type' of type 'std::string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   71 |                 void addItemType(std::string new_item_type)
+      |                                              ^
+      |                                  const      &
+Suppressed 40 warnings (40 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+===== /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/utils/id-generator.cpp
+49 warnings generated.
+Suppressed 49 warnings (49 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+===== /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.cpp
+[1/1] (1/2) Processing file /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.cpp.
+89 warnings generated.
+[1/1] (2/2) Processing file /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.cpp.
+178 warnings generated.
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/../../core/interfaces/../models/map.h:25:25: warning: 2 adjacent parameters of 'Map' of similar type ('short') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   25 |                 Map(std::string name, short width, short height)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/../../core/interfaces/../models/map.h:25:31: note: the first parameter in the range is 'width'
+   25 |                 Map(std::string name, short width, short height)
+      |                                             ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/../../core/interfaces/../models/map.h:25:44: note: the last parameter in the range is 'height'
+   25 |                 Map(std::string name, short width, short height)
+      |                                                          ^~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/../../core/interfaces/../models/project.h:34:108: warning: parameter 'logger' of type 'std::shared_ptr<Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    6 |                 Project(std::string name, std::shared_ptr<Interfaces::ILogger> logger) : name_(std::move(name)), logger_(logger)
+      |                                                                                                                          ^     
+      |                                                                                                                          std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/../../core/interfaces/../models/project.h:56:44: warning: parameter 'name' of type 'std::string' (aka 'basic_string<char>') is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   56 |                 void setName(std::string name) { name_ = name; }
+      |                                                          ^   
+      |                                                          std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/../../core/interfaces/../models/project.h:65:32: warning: the parameter 'new_unit_type' of type 'std::string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   65 |                 void addUnitType(std::string new_unit_type)
+      |                                              ^
+      |                                  const      &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/../../core/interfaces/../models/project.h:71:32: warning: the parameter 'new_item_type' of type 'std::string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   71 |                 void addItemType(std::string new_item_type)
+      |                                              ^
+      |                                  const      &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.cpp:44:47: warning: unchecked access to optional value [bugprone-unchecked-optional-access]
+   44 |                     unit_json["pos"] = {{"x", pos->x}, {"y", pos->y}};
+      |                                               ^~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.cpp:44:62: warning: unchecked access to optional value [bugprone-unchecked-optional-access]
+   44 |                     unit_json["pos"] = {{"x", pos->x}, {"y", pos->y}};
+      |                                                              ^~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.cpp:89:47: warning: unchecked access to optional value [bugprone-unchecked-optional-access]
+   89 |                     unit_json["pos"] = {{"x", pos->x}, {"y", pos->y}};
+      |                                               ^~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.cpp:89:62: warning: unchecked access to optional value [bugprone-unchecked-optional-access]
+   89 |                     unit_json["pos"] = {{"x", pos->x}, {"y", pos->y}};
+      |                                                              ^~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.cpp:159:35: warning: narrowing conversion from 'decltype(std::declval<const basic_json_t &>().template get_impl<int>(detail::priority_tag<4>{}))' (aka 'int') to signed type 'short' is implementation-defined [bugprone-narrowing-conversions]
+  159 |                 unit->setPosition(u_json["pos"]["x"].get<int>(), u_json["pos"]["y"].get<int>());
+      |                                   ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.cpp:159:66: warning: narrowing conversion from 'decltype(std::declval<const basic_json_t &>().template get_impl<int>(detail::priority_tag<4>{}))' (aka 'int') to signed type 'short' is implementation-defined [bugprone-narrowing-conversions]
+  159 |                 unit->setPosition(u_json["pos"]["x"].get<int>(), u_json["pos"]["y"].get<int>());
+      |                                                                  ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.cpp:184:35: warning: narrowing conversion from 'decltype(std::declval<const basic_json_t &>().template get_impl<int>(detail::priority_tag<4>{}))' (aka 'int') to signed type 'short' is implementation-defined [bugprone-narrowing-conversions]
+  184 |                 unit->setPosition(u_json["pos"]["x"].get<int>(), u_json["pos"]["y"].get<int>());
+      |                                   ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.cpp:184:66: warning: narrowing conversion from 'decltype(std::declval<const basic_json_t &>().template get_impl<int>(detail::priority_tag<4>{}))' (aka 'int') to signed type 'short' is implementation-defined [bugprone-narrowing-conversions]
+  184 |                 unit->setPosition(u_json["pos"]["x"].get<int>(), u_json["pos"]["y"].get<int>());
+      |                                                                  ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.h:16:92: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    7 | 
+    8 | namespace Engine::Infrastructure::Persistence
+    9 | {
+   10 |     class JsonProjectRepository : public Core::Interfaces::IProjectRepository
+   11 |     {
+   12 |     private:
+   13 |         std::shared_ptr<Core::Interfaces::ILogger> logger_;
+   14 | 
+   15 |     public:
+   16 |         JsonProjectRepository(std::shared_ptr<Core::Interfaces::ILogger> logger) : logger_(logger) {}
+      |                                                                                            ^     
+      |                                                                                            std::move( )
+Suppressed 172 warnings (150 in non-user code, 22 NOLINT).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+===== /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/state-manager.cpp
+[1/1] (1/2) Processing file /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/state-manager.cpp.
+92 warnings generated.
+[1/1] (2/2) Processing file /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/state-manager.cpp.
+184 warnings generated.
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/../../../core/models/map.h:25:25: warning: 2 adjacent parameters of 'Map' of similar type ('short') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   25 |                 Map(std::string name, short width, short height)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/../../../core/models/map.h:25:31: note: the first parameter in the range is 'width'
+   25 |                 Map(std::string name, short width, short height)
+      |                                             ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/../../../core/models/map.h:25:44: note: the last parameter in the range is 'height'
+   25 |                 Map(std::string name, short width, short height)
+      |                                                          ^~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/../../../core/models/project.h:34:108: warning: parameter 'logger' of type 'std::shared_ptr<Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    6 |                 Project(std::string name, std::shared_ptr<Interfaces::ILogger> logger) : name_(std::move(name)), logger_(logger)
+      |                                                                                                                          ^     
+      |                                                                                                                          std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/../../../core/models/project.h:56:44: warning: parameter 'name' of type 'std::string' (aka 'basic_string<char>') is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   56 |                 void setName(std::string name) { name_ = name; }
+      |                                                          ^   
+      |                                                          std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/../../../core/models/project.h:65:32: warning: the parameter 'new_unit_type' of type 'std::string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   65 |                 void addUnitType(std::string new_unit_type)
+      |                                              ^
+      |                                  const      &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/../../../core/models/project.h:71:32: warning: the parameter 'new_item_type' of type 'std::string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   71 |                 void addItemType(std::string new_item_type)
+      |                                              ^
+      |                                  const      &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/../IEditorAction.h:14:78: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    3 | #include "editor-state.h"
+    4 | 
+    5 | namespace Engine::Adapters::Editor
+    6 | {
+    7 | 
+    8 |         class IEditorAction
+    9 |         {
+   10 |         protected:
+   11 |                 std::shared_ptr<Core::Interfaces::ILogger> logger_;
+   12 | 
+   13 |         public:
+   14 |                 IEditorAction(std::shared_ptr<Core::Interfaces::ILogger> logger) : logger_(logger) {}
+      |                                                                                            ^     
+      |                                                                                            std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/../IEditorAction.h:22:3: warning: move constructors should be marked noexcept [performance-noexcept-move-constructor]
+   22 |                 IEditorAction(IEditorAction &&other) : logger_(std::move(other.logger_)) {}
+      |                 ^
+      |                                                       noexcept 
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/../IEditorAction.h:24:18: warning: move assignment operators should be marked noexcept [performance-noexcept-move-constructor]
+   24 |                 IEditorAction &operator=(IEditorAction &&other)
+      |                                ^
+   25 |                 {
+      |  noexcept 
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/create-item-action.h:19:91: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   10 | #include <vector>
+   11 | #include <numeric>
+   12 | 
+   13 | namespace Engine::Adapters::Editor::Actions
+   14 | {
+   15 | 
+   16 |         class CreateItemTypeAction : public IEditorAction
+   17 |         {
+   18 |         public:
+   19 |                 CreateItemTypeAction(std::shared_ptr<Core::Interfaces::ILogger> logger) : IEditorAction(logger) {}
+      |                                                                                                         ^     
+      |                                                                                                         std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/create-item-action.h:71:59: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   71 |                         auto event_handler = CatchEvent(ui_renderer, [&](Event event)
+      |                                                                                ^
+      |                                                                          const  &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/create-unit-action.h:20:91: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   10 | #include <vector>
+   11 | #include <numeric>
+   12 | #include <iostream>
+   13 | 
+   14 | namespace Engine::Adapters::Editor::Actions
+   15 | {
+   16 | 
+   17 |         class CreateUnitTypeAction : public IEditorAction
+   18 |         {
+   19 |         public:
+   20 |                 CreateUnitTypeAction(std::shared_ptr<Core::Interfaces::ILogger> logger) : IEditorAction(logger) {}
+      |                                                                                                         ^     
+      |                                                                                                         std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/create-unit-action.h:72:59: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   72 |                         auto event_handler = CatchEvent(ui_renderer, [&](Event event)
+      |                                                                                ^
+      |                                                                          const  &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/exit-app-action.h:19:29: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    7 | 
+    8 | namespace Engine::Adapters::Editor::Actions
+    9 | {
+   10 | 
+   11 |     class ExitAppAction : public IEditorAction
+   12 |     {
+   13 |     private:
+   14 |         std::function<void()> on_exit_app_;
+   15 | 
+   16 |     public:
+   17 |         ExitAppAction(std::shared_ptr<Core::Interfaces::ILogger> logger,
+   18 |                       std::function<void()> on_exit_app)
+   19 |             : IEditorAction(logger), on_exit_app_(on_exit_app) {}
+      |                             ^     
+      |                             std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/exit-app-action.h:19:51: warning: parameter 'on_exit_app' of type 'std::function<void ()>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   19 |             : IEditorAction(logger), on_exit_app_(on_exit_app) {}
+      |                                                   ^          
+      |                                                   std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/load-project-action.h:29:29: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   10 |             : IEditorAction(logger), repo_(repo), on_project_loaded_(on_project_loaded) {}
+      |                             ^     
+      |                             std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/load-project-action.h:29:44: warning: parameter 'repo' of type 'std::shared_ptr<Core::Interfaces::IProjectRepository>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   29 |             : IEditorAction(logger), repo_(repo), on_project_loaded_(on_project_loaded) {}
+      |                                            ^   
+      |                                            std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/load-project-action.h:29:70: warning: parameter 'on_project_loaded' of type 'std::function<void (std::unique_ptr<Core::Models::Project>)>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   29 |             : IEditorAction(logger), repo_(repo), on_project_loaded_(on_project_loaded) {}
+      |                                                                      ^                
+      |                                                                      std::move(       )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/load-project-action.h:40:78: warning: std::move of the const expression has no effect; remove std::move() [performance-move-const-arg]
+   40 |                                                                 save_folder_(std::move(other.save_folder_)) {}
+      |                                                                              ^~~~~~~~~~                  ~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/load-project-action.h:47:35: warning: 'other' used after it was moved [bugprone-use-after-move]
+   47 |                 repo_ = std::move(other.repo_);
+      |                                   ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/load-project-action.h:46:32: note: move occurred here
+   46 |                 IEditorAction::operator=(std::move(other));
+      |                                ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/load-project-action.h:86:71: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   86 |             auto event_handler = CatchEvent(menu_component, [&](Event event)
+      |                                                                       ^
+      |                                                                 const  &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/load-project-action.h:119:13: warning: use auto when initializing with a cast to avoid duplicating the type name [modernize-use-auto]
+  119 |             size_t choice = static_cast<size_t>(selected);
+      |             ^~~~~~
+      |             auto
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/place-item-action.h:18:86: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    9 | #include <vector>
+   10 | #include <limits>
+   11 | 
+   12 | namespace Engine::Adapters::Editor::Actions
+   13 | {
+   14 | 
+   15 |         class PlaceItemAction : public IEditorAction
+   16 |         {
+   17 |         public:
+   18 |                 PlaceItemAction(std::shared_ptr<Core::Interfaces::ILogger> logger) : IEditorAction(logger) {}
+      |                                                                                                    ^     
+      |                                                                                                    std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/place-item-action.h:52:5: warning: 'push_back' is called inside a loop; consider pre-allocating the container capacity before the loop [performance-inefficient-vector-operation]
+   50 |                         for (const auto &item : item_pool)
+   51 |                         {
+   52 |                                 item_names.push_back(item->getName() + " [" + item->getType() + "]");
+      |                                 ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/place-item-action.h:58:5: warning: 'push_back' is called inside a loop; consider pre-allocating the container capacity before the loop [performance-inefficient-vector-operation]
+   56 |                         for (const auto &unit : unit_pool)
+   57 |                         {
+   58 |                                 unit_names.push_back(unit->getName() + " [" + unit->getType() + "]");
+      |                                 ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/place-item-action.h:86:59: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   86 |                         auto event_handler = CatchEvent(ui_renderer, [&](Event event)
+      |                                                                                ^
+      |                                                                          const  &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/place-unit-action.h:18:86: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   10 | #include <vector>
+   11 | 
+   12 | namespace Engine::Adapters::Editor::Actions
+   13 | {
+   14 | 
+   15 |         class PlaceUnitAction : public IEditorAction
+   16 |         {
+   17 |         public:
+   18 |                 PlaceUnitAction(std::shared_ptr<Core::Interfaces::ILogger> logger) : IEditorAction(logger) {}
+      |                                                                                                    ^     
+      |                                                                                                    std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/place-unit-action.h:20:3: warning: annotate this function with 'override' or (rarely) 'final' [modernize-use-override]
+   20 |                 ~PlaceUnitAction() = default;
+      |                 ^
+      |                                    override
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/place-unit-action.h:87:59: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   87 |                         auto event_handler = CatchEvent(ui_renderer, [&](Event event)
+      |                                                                                ^
+      |                                                                          const  &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/resize-map-action.h:20:92: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   10 | #include <vector>
+   11 | #include <numeric>
+   12 | #include <stdexcept>
+   13 | 
+   14 | namespace Engine::Adapters::Editor::Actions
+   15 | {
+   16 | 
+   17 |     class ResizeMapAction : public IEditorAction
+   18 |     {
+   19 |     public:
+   20 |         ResizeMapAction(std::shared_ptr<Core::Interfaces::ILogger> logger) : IEditorAction(logger) {}
+      |                                                                                            ^     
+      |                                                                                            std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/resize-map-action.h:69:68: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   69 |             auto event_handler = CatchEvent(ui_renderer, [&](Event event)
+      |                                                                    ^
+      |                                                              const  &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/run-simulation-action.h:19:29: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    7 | 
+    8 | namespace Engine::Adapters::Editor::Actions
+    9 | {
+   10 | 
+   11 |     class RunSimulationAction : public IEditorAction
+   12 |     {
+   13 |     private:
+   14 |         std::function<void()> on_run_simulation_;
+   15 | 
+   16 |     public:
+   17 |         RunSimulationAction(std::shared_ptr<Core::Interfaces::ILogger> logger,
+   18 |                             std::function<void()> on_run_simulation)
+   19 |             : IEditorAction(logger), on_run_simulation_(on_run_simulation) {}
+      |                             ^     
+      |                             std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/run-simulation-action.h:19:57: warning: parameter 'on_run_simulation' of type 'std::function<void ()>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   19 |             : IEditorAction(logger), on_run_simulation_(on_run_simulation) {}
+      |                                                         ^                
+      |                                                         std::move(       )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/run-simulation-action.h:33:48: warning: 'other' used after it was moved [bugprone-use-after-move]
+   33 |                 on_run_simulation_ = std::move(other.on_run_simulation_);
+      |                                                ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/run-simulation-action.h:32:32: note: move occurred here
+   32 |                 IEditorAction::operator=(std::move(other));
+      |                                ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/save-project-action.h:26:29: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   10 |             : IEditorAction(logger), repo_(repo) {}
+      |                             ^     
+      |                             std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/save-project-action.h:26:44: warning: parameter 'repo' of type 'std::shared_ptr<Core::Interfaces::IProjectRepository>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   26 |             : IEditorAction(logger), repo_(repo) {}
+      |                                            ^   
+      |                                            std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/save-project-action.h:36:78: warning: std::move of the const expression has no effect; remove std::move() [performance-move-const-arg]
+   36 |                                                                 save_folder_(std::move(other.save_folder_)) {}
+      |                                                                              ^~~~~~~~~~                  ~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/save-project-action.h:43:35: warning: 'other' used after it was moved [bugprone-use-after-move]
+   43 |                 repo_ = std::move(other.repo_);
+      |                                   ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/save-project-action.h:42:32: note: move occurred here
+   42 |                 IEditorAction::operator=(std::move(other));
+      |                                ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/save-project-action.h:128:68: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+  128 |             auto event_handler = CatchEvent(ui_renderer, [&](Event event)
+      |                                                                    ^
+      |                                                              const  &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/menu-components.h:39:25: warning: move assignment operators should be marked noexcept [performance-noexcept-move-constructor]
+   39 |         MenuComponents &operator=(MenuComponents &&other)
+      |                         ^
+   40 |         {
+      |  noexcept 
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/state-manager.cpp:5:72: warning: the parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+    5 |         StateManager::StateManager(std::shared_ptr<Core::Interfaces::ILogger> logger,
+      |                                                                               ^
+      |                                    const                                     &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/state-manager.cpp:7:65: warning: the parameter 'repo' of type 'std::shared_ptr<Core::Interfaces::IProjectRepository>' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+    7 |                                                            std::shared_ptr<Core::Interfaces::IProjectRepository> repo) : current_state_(AppState::Editor),
+      |                                                                                                                  ^
+      |                                                            const                                                &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/state-manager.h:21:13: warning: enum 'AppState' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   21 |         enum class AppState
+      |                    ^
+Suppressed 96 warnings (96 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+===== /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/menu-components.cpp
+[1/1] (1/2) Processing file /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/menu-components.cpp.
+59 warnings generated.
+[1/1] (2/2) Processing file /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/menu-components.cpp.
+118 warnings generated.
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/../../core/models/map.h:25:25: warning: 2 adjacent parameters of 'Map' of similar type ('short') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   25 |                 Map(std::string name, short width, short height)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/../../core/models/map.h:25:31: note: the first parameter in the range is 'width'
+   25 |                 Map(std::string name, short width, short height)
+      |                                             ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/../../core/models/map.h:25:44: note: the last parameter in the range is 'height'
+   25 |                 Map(std::string name, short width, short height)
+      |                                                          ^~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/../../core/models/project.h:34:108: warning: parameter 'logger' of type 'std::shared_ptr<Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    6 |                 Project(std::string name, std::shared_ptr<Interfaces::ILogger> logger) : name_(std::move(name)), logger_(logger)
+      |                                                                                                                          ^     
+      |                                                                                                                          std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/../../core/models/project.h:56:44: warning: parameter 'name' of type 'std::string' (aka 'basic_string<char>') is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   56 |                 void setName(std::string name) { name_ = name; }
+      |                                                          ^   
+      |                                                          std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/../../core/models/project.h:65:32: warning: the parameter 'new_unit_type' of type 'std::string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   65 |                 void addUnitType(std::string new_unit_type)
+      |                                              ^
+      |                                  const      &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/../../core/models/project.h:71:32: warning: the parameter 'new_item_type' of type 'std::string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   71 |                 void addItemType(std::string new_item_type)
+      |                                              ^
+      |                                  const      &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/IEditorAction.h:14:78: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    3 | #include "editor-state.h"
+    4 | 
+    5 | namespace Engine::Adapters::Editor
+    6 | {
+    7 | 
+    8 |         class IEditorAction
+    9 |         {
+   10 |         protected:
+   11 |                 std::shared_ptr<Core::Interfaces::ILogger> logger_;
+   12 | 
+   13 |         public:
+   14 |                 IEditorAction(std::shared_ptr<Core::Interfaces::ILogger> logger) : logger_(logger) {}
+      |                                                                                            ^     
+      |                                                                                            std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/IEditorAction.h:22:3: warning: move constructors should be marked noexcept [performance-noexcept-move-constructor]
+   22 |                 IEditorAction(IEditorAction &&other) : logger_(std::move(other.logger_)) {}
+      |                 ^
+      |                                                       noexcept 
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/IEditorAction.h:24:18: warning: move assignment operators should be marked noexcept [performance-noexcept-move-constructor]
+   24 |                 IEditorAction &operator=(IEditorAction &&other)
+      |                                ^
+   25 |                 {
+      |  noexcept 
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/menu-components.cpp:6:97: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    2 | 
+    3 | namespace Engine::Adapters::Editor
+    4 | {
+    5 | 
+    6 |     MenuComponents::MenuComponents(std::shared_ptr<Core::Interfaces::ILogger> logger) : logger_(logger) {}
+      |                                                                                                 ^     
+      |                                                                                                 std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/menu-components.cpp:25:13: warning: 'push_back' is called inside a loop; consider pre-allocating the container capacity before the loop [performance-inefficient-vector-operation]
+   23 |         for (const auto &action : actions_)
+   24 |         {
+   25 |             menu_entries.push_back(action->getName());
+      |             ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/menu-components.cpp:52:61: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   52 |         auto event_handler = CatchEvent(renderer, [&](Event event)
+      |                                                             ^
+      |                                                       const  &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/menu-components.cpp:67:9: warning: use auto when initializing with a cast to avoid duplicating the type name [modernize-use-auto]
+   67 |         size_t choice = static_cast<size_t>(selected);
+      |         ^~~~~~
+      |         auto
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/menu-components.h:39:25: warning: move assignment operators should be marked noexcept [performance-noexcept-move-constructor]
+   39 |         MenuComponents &operator=(MenuComponents &&other)
+      |                         ^
+   40 |         {
+      |  noexcept 
+Suppressed 92 warnings (92 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+===== /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/game-terminal-presenter.cpp
+[1/1] (1/2) Processing file /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/game-terminal-presenter.cpp.
+58 warnings generated.
+[1/1] (2/2) Processing file /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/game-terminal-presenter.cpp.
+116 warnings generated.
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/../../core/models/map.h:25:25: warning: 2 adjacent parameters of 'Map' of similar type ('short') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   25 |                 Map(std::string name, short width, short height)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/../../core/models/map.h:25:31: note: the first parameter in the range is 'width'
+   25 |                 Map(std::string name, short width, short height)
+      |                                             ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/../../core/models/map.h:25:44: note: the last parameter in the range is 'height'
+   25 |                 Map(std::string name, short width, short height)
+      |                                                          ^~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/../../core/models/project.h:34:108: warning: parameter 'logger' of type 'std::shared_ptr<Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    6 |                 Project(std::string name, std::shared_ptr<Interfaces::ILogger> logger) : name_(std::move(name)), logger_(logger)
+      |                                                                                                                          ^     
+      |                                                                                                                          std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/../../core/models/project.h:56:44: warning: parameter 'name' of type 'std::string' (aka 'basic_string<char>') is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   56 |                 void setName(std::string name) { name_ = name; }
+      |                                                          ^   
+      |                                                          std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/../../core/models/project.h:65:32: warning: the parameter 'new_unit_type' of type 'std::string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   65 |                 void addUnitType(std::string new_unit_type)
+      |                                              ^
+      |                                  const      &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/../../core/models/project.h:71:32: warning: the parameter 'new_item_type' of type 'std::string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   71 |                 void addItemType(std::string new_item_type)
+      |                                              ^
+      |                                  const      &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/game-terminal-presenter.cpp:14:9: warning: 'auto &map' can be declared as 'const auto &map' [readability-qualified-auto]
+   14 |         auto &map = project.getMap();
+      |         ^
+      |         const 
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/game-terminal-presenter.cpp:16:9: warning: 'auto &units_in_world' can be declared as 'const auto &units_in_world' [readability-qualified-auto]
+   16 |         auto &units_in_world = project.getUnitsInWorld();
+      |         ^
+      |         const 
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/game-terminal-presenter.cpp:33:34: warning: unchecked access to optional value [bugprone-unchecked-optional-access]
+   33 |                         if (x == pos->x && y == pos->y)
+      |                                  ^~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/game-terminal-presenter.cpp:33:49: warning: unchecked access to optional value [bugprone-unchecked-optional-access]
+   33 |                         if (x == pos->x && y == pos->y)
+      |                                                 ^~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/game-terminal-presenter.cpp:80:61: warning: unchecked access to optional value [bugprone-unchecked-optional-access]
+   80 |                                    " at (" + std::to_string(pos->x) + ", " + std::to_string(pos->y) + ")";
+      |                                                             ^~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/game-terminal-presenter.cpp:80:93: warning: unchecked access to optional value [bugprone-unchecked-optional-access]
+   80 |                                    " at (" + std::to_string(pos->x) + ", " + std::to_string(pos->y) + ")";
+      |                                                                                             ^~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/game-terminal-presenter.cpp:113:62: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+  113 |         auto event_handler = CatchEvent(component, [&](Event event)
+      |                                                              ^
+      |                                                        const  &
+Suppressed 92 warnings (92 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+===== /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/TacticalGameEngine.cpp
+124 warnings generated.
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/../IEditorAction.h:14:78: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    3 | #include "editor-state.h"
+    4 | 
+    5 | namespace Engine::Adapters::Editor
+    6 | {
+    7 | 
+    8 |         class IEditorAction
+    9 |         {
+   10 |         protected:
+   11 |                 std::shared_ptr<Core::Interfaces::ILogger> logger_;
+   12 | 
+   13 |         public:
+   14 |                 IEditorAction(std::shared_ptr<Core::Interfaces::ILogger> logger) : logger_(logger) {}
+      |                                                                                            ^     
+      |                                                                                            std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/../IEditorAction.h:22:3: warning: move constructors should be marked noexcept [performance-noexcept-move-constructor]
+   22 |                 IEditorAction(IEditorAction &&other) : logger_(std::move(other.logger_)) {}
+      |                 ^
+      |                                                       noexcept 
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/../IEditorAction.h:24:18: warning: move assignment operators should be marked noexcept [performance-noexcept-move-constructor]
+   24 |                 IEditorAction &operator=(IEditorAction &&other)
+      |                                ^
+   25 |                 {
+      |  noexcept 
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/create-item-action.h:19:91: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   10 | #include <vector>
+   11 | #include <numeric>
+   12 | 
+   13 | namespace Engine::Adapters::Editor::Actions
+   14 | {
+   15 | 
+   16 |         class CreateItemTypeAction : public IEditorAction
+   17 |         {
+   18 |         public:
+   19 |                 CreateItemTypeAction(std::shared_ptr<Core::Interfaces::ILogger> logger) : IEditorAction(logger) {}
+      |                                                                                                         ^     
+      |                                                                                                         std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/create-item-action.h:71:59: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   71 |                         auto event_handler = CatchEvent(ui_renderer, [&](Event event)
+      |                                                                                ^
+      |                                                                          const  &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/create-unit-action.h:20:91: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   10 | #include <vector>
+   11 | #include <numeric>
+   12 | #include <iostream>
+   13 | 
+   14 | namespace Engine::Adapters::Editor::Actions
+   15 | {
+   16 | 
+   17 |         class CreateUnitTypeAction : public IEditorAction
+   18 |         {
+   19 |         public:
+   20 |                 CreateUnitTypeAction(std::shared_ptr<Core::Interfaces::ILogger> logger) : IEditorAction(logger) {}
+      |                                                                                                         ^     
+      |                                                                                                         std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/create-unit-action.h:72:59: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   72 |                         auto event_handler = CatchEvent(ui_renderer, [&](Event event)
+      |                                                                                ^
+      |                                                                          const  &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/exit-app-action.h:19:29: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    7 | 
+    8 | namespace Engine::Adapters::Editor::Actions
+    9 | {
+   10 | 
+   11 |     class ExitAppAction : public IEditorAction
+   12 |     {
+   13 |     private:
+   14 |         std::function<void()> on_exit_app_;
+   15 | 
+   16 |     public:
+   17 |         ExitAppAction(std::shared_ptr<Core::Interfaces::ILogger> logger,
+   18 |                       std::function<void()> on_exit_app)
+   19 |             : IEditorAction(logger), on_exit_app_(on_exit_app) {}
+      |                             ^     
+      |                             std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/exit-app-action.h:19:51: warning: parameter 'on_exit_app' of type 'std::function<void ()>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   19 |             : IEditorAction(logger), on_exit_app_(on_exit_app) {}
+      |                                                   ^          
+      |                                                   std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/load-project-action.h:29:29: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   10 |             : IEditorAction(logger), repo_(repo), on_project_loaded_(on_project_loaded) {}
+      |                             ^     
+      |                             std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/load-project-action.h:29:44: warning: parameter 'repo' of type 'std::shared_ptr<Core::Interfaces::IProjectRepository>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   29 |             : IEditorAction(logger), repo_(repo), on_project_loaded_(on_project_loaded) {}
+      |                                            ^   
+      |                                            std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/load-project-action.h:29:70: warning: parameter 'on_project_loaded' of type 'std::function<void (std::unique_ptr<Core::Models::Project>)>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   29 |             : IEditorAction(logger), repo_(repo), on_project_loaded_(on_project_loaded) {}
+      |                                                                      ^                
+      |                                                                      std::move(       )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/load-project-action.h:40:78: warning: std::move of the const expression has no effect; remove std::move() [performance-move-const-arg]
+   40 |                                                                 save_folder_(std::move(other.save_folder_)) {}
+      |                                                                              ^~~~~~~~~~                  ~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/load-project-action.h:47:35: warning: 'other' used after it was moved [bugprone-use-after-move]
+   47 |                 repo_ = std::move(other.repo_);
+      |                                   ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/load-project-action.h:46:32: note: move occurred here
+   46 |                 IEditorAction::operator=(std::move(other));
+      |                                ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/load-project-action.h:86:71: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   86 |             auto event_handler = CatchEvent(menu_component, [&](Event event)
+      |                                                                       ^
+      |                                                                 const  &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/load-project-action.h:119:13: warning: use auto when initializing with a cast to avoid duplicating the type name [modernize-use-auto]
+  119 |             size_t choice = static_cast<size_t>(selected);
+      |             ^~~~~~
+      |             auto
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/place-item-action.h:18:86: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    9 | #include <vector>
+   10 | #include <limits>
+   11 | 
+   12 | namespace Engine::Adapters::Editor::Actions
+   13 | {
+   14 | 
+   15 |         class PlaceItemAction : public IEditorAction
+   16 |         {
+   17 |         public:
+   18 |                 PlaceItemAction(std::shared_ptr<Core::Interfaces::ILogger> logger) : IEditorAction(logger) {}
+      |                                                                                                    ^     
+      |                                                                                                    std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/place-item-action.h:52:5: warning: 'push_back' is called inside a loop; consider pre-allocating the container capacity before the loop [performance-inefficient-vector-operation]
+   50 |                         for (const auto &item : item_pool)
+   51 |                         {
+   52 |                                 item_names.push_back(item->getName() + " [" + item->getType() + "]");
+      |                                 ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/place-item-action.h:58:5: warning: 'push_back' is called inside a loop; consider pre-allocating the container capacity before the loop [performance-inefficient-vector-operation]
+   56 |                         for (const auto &unit : unit_pool)
+   57 |                         {
+   58 |                                 unit_names.push_back(unit->getName() + " [" + unit->getType() + "]");
+      |                                 ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/place-item-action.h:86:59: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   86 |                         auto event_handler = CatchEvent(ui_renderer, [&](Event event)
+      |                                                                                ^
+      |                                                                          const  &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/place-unit-action.h:18:86: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   10 | #include <vector>
+   11 | 
+   12 | namespace Engine::Adapters::Editor::Actions
+   13 | {
+   14 | 
+   15 |         class PlaceUnitAction : public IEditorAction
+   16 |         {
+   17 |         public:
+   18 |                 PlaceUnitAction(std::shared_ptr<Core::Interfaces::ILogger> logger) : IEditorAction(logger) {}
+      |                                                                                                    ^     
+      |                                                                                                    std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/place-unit-action.h:20:3: warning: annotate this function with 'override' or (rarely) 'final' [modernize-use-override]
+   20 |                 ~PlaceUnitAction() = default;
+      |                 ^
+      |                                    override
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/place-unit-action.h:87:59: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   87 |                         auto event_handler = CatchEvent(ui_renderer, [&](Event event)
+      |                                                                                ^
+      |                                                                          const  &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/resize-map-action.h:20:92: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   10 | #include <vector>
+   11 | #include <numeric>
+   12 | #include <stdexcept>
+   13 | 
+   14 | namespace Engine::Adapters::Editor::Actions
+   15 | {
+   16 | 
+   17 |     class ResizeMapAction : public IEditorAction
+   18 |     {
+   19 |     public:
+   20 |         ResizeMapAction(std::shared_ptr<Core::Interfaces::ILogger> logger) : IEditorAction(logger) {}
+      |                                                                                            ^     
+      |                                                                                            std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/resize-map-action.h:69:68: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   69 |             auto event_handler = CatchEvent(ui_renderer, [&](Event event)
+      |                                                                    ^
+      |                                                              const  &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/run-simulation-action.h:19:29: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    7 | 
+    8 | namespace Engine::Adapters::Editor::Actions
+    9 | {
+   10 | 
+   11 |     class RunSimulationAction : public IEditorAction
+   12 |     {
+   13 |     private:
+   14 |         std::function<void()> on_run_simulation_;
+   15 | 
+   16 |     public:
+   17 |         RunSimulationAction(std::shared_ptr<Core::Interfaces::ILogger> logger,
+   18 |                             std::function<void()> on_run_simulation)
+   19 |             : IEditorAction(logger), on_run_simulation_(on_run_simulation) {}
+      |                             ^     
+      |                             std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/run-simulation-action.h:19:57: warning: parameter 'on_run_simulation' of type 'std::function<void ()>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   19 |             : IEditorAction(logger), on_run_simulation_(on_run_simulation) {}
+      |                                                         ^                
+      |                                                         std::move(       )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/run-simulation-action.h:33:48: warning: 'other' used after it was moved [bugprone-use-after-move]
+   33 |                 on_run_simulation_ = std::move(other.on_run_simulation_);
+      |                                                ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/run-simulation-action.h:32:32: note: move occurred here
+   32 |                 IEditorAction::operator=(std::move(other));
+      |                                ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/save-project-action.h:26:29: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   10 |             : IEditorAction(logger), repo_(repo) {}
+      |                             ^     
+      |                             std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/save-project-action.h:26:44: warning: parameter 'repo' of type 'std::shared_ptr<Core::Interfaces::IProjectRepository>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   26 |             : IEditorAction(logger), repo_(repo) {}
+      |                                            ^   
+      |                                            std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/save-project-action.h:36:78: warning: std::move of the const expression has no effect; remove std::move() [performance-move-const-arg]
+   36 |                                                                 save_folder_(std::move(other.save_folder_)) {}
+      |                                                                              ^~~~~~~~~~                  ~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/save-project-action.h:43:35: warning: 'other' used after it was moved [bugprone-use-after-move]
+   43 |                 repo_ = std::move(other.repo_);
+      |                                   ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/save-project-action.h:42:32: note: move occurred here
+   42 |                 IEditorAction::operator=(std::move(other));
+      |                                ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/save-project-action.h:128:68: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+  128 |             auto event_handler = CatchEvent(ui_renderer, [&](Event event)
+      |                                                                    ^
+      |                                                              const  &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/menu-components.h:39:25: warning: move assignment operators should be marked noexcept [performance-noexcept-move-constructor]
+   39 |         MenuComponents &operator=(MenuComponents &&other)
+      |                         ^
+   40 |         {
+      |  noexcept 
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/state-manager.h:21:13: warning: enum 'AppState' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   21 |         enum class AppState
+      |                    ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/map.h:25:25: warning: 2 adjacent parameters of 'Map' of similar type ('short') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   25 |                 Map(std::string name, short width, short height)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/map.h:25:31: note: the first parameter in the range is 'width'
+   25 |                 Map(std::string name, short width, short height)
+      |                                             ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/map.h:25:44: note: the last parameter in the range is 'height'
+   25 |                 Map(std::string name, short width, short height)
+      |                                                          ^~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/project.h:34:108: warning: parameter 'logger' of type 'std::shared_ptr<Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    6 |                 Project(std::string name, std::shared_ptr<Interfaces::ILogger> logger) : name_(std::move(name)), logger_(logger)
+      |                                                                                                                          ^     
+      |                                                                                                                          std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/project.h:56:44: warning: parameter 'name' of type 'std::string' (aka 'basic_string<char>') is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   56 |                 void setName(std::string name) { name_ = name; }
+      |                                                          ^   
+      |                                                          std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/project.h:65:32: warning: the parameter 'new_unit_type' of type 'std::string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   65 |                 void addUnitType(std::string new_unit_type)
+      |                                              ^
+      |                                  const      &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/project.h:71:32: warning: the parameter 'new_item_type' of type 'std::string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   71 |                 void addItemType(std::string new_item_type)
+      |                                              ^
+      |                                  const      &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/logging/logger.h:27:41: warning: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl]
+   27 |                         std::cout << "[INFO] " << message << std::endl;
+      |                                                              ^~~~~~~~~
+      |                                                              '\n'
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/logging/logger.h:31:62: warning: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl]
+   31 |                         std::cout << "\033[33m[WARN] " << message << "\033[0m" << std::endl;
+      |                                                                                   ^~~~~~~~~
+      |                                                                                   '\n'
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/logging/logger.h:35:63: warning: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl]
+   35 |                         std::cerr << "\033[31m[ERROR] " << message << "\033[0m" << std::endl;
+      |                                                                                    ^~~~~~~~~
+      |                                                                                    '\n'
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/logging/logger_file.h:31:99: warning: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl]
+   31 |                 log_file_ << "[" << getCurrentTimestamp() << "] [" << level << "] " << message << std::endl;
+      |                                                                                                   ^~~~~~~~~
+      |                                                                                                   '\n'
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/logging/logger_ftxui.h:35:71: warning: the parameter 'event' of type 'Event' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   35 |             auto event_handler = CatchEvent(alert_renderer, [&](Event event)
+      |                                                                       ^
+      |                                                                 const  &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.h:16:92: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    7 | 
+    8 | namespace Engine::Infrastructure::Persistence
+    9 | {
+   10 |     class JsonProjectRepository : public Core::Interfaces::IProjectRepository
+   11 |     {
+   12 |     private:
+   13 |         std::shared_ptr<Core::Interfaces::ILogger> logger_;
+   14 | 
+   15 |     public:
+   16 |         JsonProjectRepository(std::shared_ptr<Core::Interfaces::ILogger> logger) : logger_(logger) {}
+      |                                                                                            ^     
+      |                                                                                            std::move( )
+Suppressed 87 warnings (76 in non-user code, 11 NOLINT).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+===== /home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp
+93 warnings generated.
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/map.h:25:25: warning: 2 adjacent parameters of 'Map' of similar type ('short') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   25 |                 Map(std::string name, short width, short height)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/map.h:25:31: note: the first parameter in the range is 'width'
+   25 |                 Map(std::string name, short width, short height)
+      |                                             ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/map.h:25:44: note: the last parameter in the range is 'height'
+   25 |                 Map(std::string name, short width, short height)
+      |                                                          ^~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/project.h:34:108: warning: parameter 'logger' of type 'std::shared_ptr<Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    6 |                 Project(std::string name, std::shared_ptr<Interfaces::ILogger> logger) : name_(std::move(name)), logger_(logger)
+      |                                                                                                                          ^     
+      |                                                                                                                          std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/project.h:56:44: warning: parameter 'name' of type 'std::string' (aka 'basic_string<char>') is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   56 |                 void setName(std::string name) { name_ = name; }
+      |                                                          ^   
+      |                                                          std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/project.h:65:32: warning: the parameter 'new_unit_type' of type 'std::string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   65 |                 void addUnitType(std::string new_unit_type)
+      |                                              ^
+      |                                  const      &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/project.h:71:32: warning: the parameter 'new_item_type' of type 'std::string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+   71 |                 void addItemType(std::string new_item_type)
+      |                                              ^
+      |                                  const      &
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/logging/logger_file.h:31:99: warning: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl]
+   31 |                 log_file_ << "[" << getCurrentTimestamp() << "] [" << level << "] " << message << std::endl;
+      |                                                                                                   ^~~~~~~~~
+      |                                                                                                   '\n'
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.h:16:92: warning: parameter 'logger' of type 'std::shared_ptr<Core::Interfaces::ILogger>' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+    7 | 
+    8 | namespace Engine::Infrastructure::Persistence
+    9 | {
+   10 |     class JsonProjectRepository : public Core::Interfaces::IProjectRepository
+   11 |     {
+   12 |     private:
+   13 |         std::shared_ptr<Core::Interfaces::ILogger> logger_;
+   14 | 
+   15 |     public:
+   16 |         JsonProjectRepository(std::shared_ptr<Core::Interfaces::ILogger> logger) : logger_(logger) {}
+      |                                                                                            ^     
+      |                                                                                            std::move( )
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:52:32: warning: 3 adjacent parameters of 'Session' of similar type ('int') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   52 |                 int map_width, int map_height, int units, int items, int world_units)
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:52:36: note: the first parameter in the range is 'map_height'
+   52 |                 int map_width, int map_height, int units, int items, int world_units)
+      |                                    ^~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:52:63: note: the last parameter in the range is 'items'
+   52 |                 int map_width, int map_height, int units, int items, int world_units)
+      |                                                               ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:122:54: warning: 2 adjacent parameters of 'placeNextFreeCell' of convertible types are easily swapped by mistake [bugprone-easily-swappable-parameters]
+  122 |     bool placeNextFreeCell(Models::Project &project, std::size_t &cursor, int &out_x, int &out_y)
+      |                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:122:67: note: the first parameter in the range is 'cursor'
+  122 |     bool placeNextFreeCell(Models::Project &project, std::size_t &cursor, int &out_x, int &out_y)
+      |                                                                   ^~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:122:80: note: the last parameter in the range is 'out_x'
+  122 |     bool placeNextFreeCell(Models::Project &project, std::size_t &cursor, int &out_x, int &out_y)
+      |                                                                                ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:122:54: note: 
+  122 |     bool placeNextFreeCell(Models::Project &project, std::size_t &cursor, int &out_x, int &out_y)
+      |                                                      ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:122:75: note: 'std::size_t &' and 'int &' may be implicitly converted: 'std::size_t &' (as 'unsigned long') -> 'int &' (as 'int'), 'int &' (as 'int') -> 'std::size_t &' (as 'unsigned long')
+  122 |     bool placeNextFreeCell(Models::Project &project, std::size_t &cursor, int &out_x, int &out_y)
+      |                                                                           ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:351:38: warning: unchecked access to optional value [bugprone-unchecked-optional-access]
+  351 |                             if (x == position->x && y == position->y)
+      |                                      ^~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:351:58: warning: unchecked access to optional value [bugprone-unchecked-optional-access]
+  351 |                             if (x == position->x && y == position->y)
+      |                                                          ^~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:397:71: warning: unchecked access to optional value [bugprone-unchecked-optional-access]
+  397 |                                              " at (" + std::to_string(position->x) + ", " +
+      |                                                                       ^~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:398:61: warning: unchecked access to optional value [bugprone-unchecked-optional-access]
+  398 |                                              std::to_string(position->y) + ")";
+      |                                                             ^~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:453:5: warning: an exception may be thrown in function 'main' which should not throw exceptions [bugprone-exception-escape]
+  453 | int main(int argc, char **argv)
+      |     ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/build/_deps/nlohmann_json-src/include/nlohmann/detail/iterators/iter_impl.hpp:474:13: note: frame #0: unhandled exception of type 'invalid_iterator' may be thrown in function 'operator==<nlohmann::detail::iter_impl<const nlohmann::basic_json<>>, nullptr>' here
+  474 |             JSON_THROW(invalid_iterator::create(212, "cannot compare iterators of different containers", m_object));
+      |             ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/build/_deps/nlohmann_json-src/include/nlohmann/detail/macro_scope.hpp:165:35: note: expanded from macro 'JSON_THROW'
+  165 |     #define JSON_THROW(exception) throw exception
+      |                                   ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/build/_deps/nlohmann_json-src/include/nlohmann/detail/iterators/iter_impl.hpp:507:17: note: frame #1: function 'operator!=<nlohmann::detail::iter_impl<const nlohmann::basic_json<>>, nullptr>' calls function 'operator==<nlohmann::detail::iter_impl<const nlohmann::basic_json<>>, nullptr>' here
+  507 |         return !operator==(other);
+      |                 ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/build/_deps/nlohmann_json-src/include/nlohmann/json.hpp:2311:20: note: frame #2: function 'value<std::basic_string<char>, const char (&)[4], std::basic_string<char>, 0>' calls function 'operator!=<nlohmann::detail::iter_impl<const nlohmann::basic_json<>>, nullptr>' here
+ 2311 |             if (it != end())
+      |                    ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:518:13: note: frame #3: function 'main' calls function 'value<std::basic_string<char>, const char (&)[4], std::basic_string<char>, 0>' here
+  518 |         if (request.value("cmd", std::string{}) == "quit")
+      |             ^
+Suppressed 90 warnings (79 in non-user code, 11 NOLINT).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.

@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-11-16T13:07:14",
+  "browsers": {
+    "chromium": {
+      "exit_code": 1,
+      "summary": "FAILED (failures=6)",
+      "results": {
+        "test_01_home_navigation_and_hover": "ok",
+        "test_02_favicon_and_css_available": "ok",
+        "test_03_logo_leads_to_home": "FAIL",
+        "test_04_login_focus_and_profile": "ok",
+        "test_05_invalid_login_shows_error": "ok",
+        "test_06_mobile_viewport_has_no_horizontal_overflow": "FAIL",
+        "test_07_many_products_and_long_name": "ok",
+        "test_08_empty_catalog_and_news_states": "ok",
+        "test_09_contacts_pagination_search_and_sort": "ok",
+        "test_10_key_pages_have_no_console_or_same_origin_errors": "ok",
+        "test_11_add_to_cart_leads_to_cart": "FAIL",
+        "test_12_checkout_page_opens": "FAIL",
+        "test_13_logout_button_is_available": "FAIL",
+        "test_14_long_and_short_news_text": "ok",
+        "test_15_mobile_emulation_uses_viewport_meta": "FAIL"
+      },
+      "failures": {
+        "test_03_logo_leads_to_home": "AssertionError: False is not true : Логотип в шапке не обёрнут в ссылку на главную",
+        "test_06_mobile_viewport_has_no_horizontal_overflow": "AssertionError: Горизонтальное переполнение: scrollWidth=953, innerWidth=390",
+        "test_11_add_to_cart_leads_to_cart": "AssertionError: 500 != 302",
+        "test_12_checkout_page_opens": "AssertionError: 500 != 200",
+        "test_13_logout_button_is_available": "AssertionError: True is not false : Кнопка выхода disabled, пользователь не может разлогиниться через UI",
+        "test_15_mobile_emulation_uses_viewport_meta": "AssertionError: 0 not greater than 0 : В <head> отсутствует meta name='viewport': мобильный браузер открывает страницу в режиме увеличенного рабочего стола"
+      },
+      "skipped": {},
+      "log": "lab4/reports/ui-chromium.log"
+    },
+    "firefox": {
+      "exit_code": 1,
+      "summary": "FAILED (failures=6)",
+      "results": {
+        "test_01_home_navigation_and_hover": "ok",
+        "test_02_favicon_and_css_available": "ok",
+        "test_03_logo_leads_to_home": "FAIL",
+        "test_04_login_focus_and_profile": "ok",
+        "test_05_invalid_login_shows_error": "ok",
+        "test_06_mobile_viewport_has_no_horizontal_overflow": "FAIL",
+        "test_07_many_products_and_long_name": "ok",
+        "test_08_empty_catalog_and_news_states": "ok",
+        "test_09_contacts_pagination_search_and_sort": "ok",
+        "test_10_key_pages_have_no_console_or_same_origin_errors": "ok",
+        "test_11_add_to_cart_leads_to_cart": "FAIL",
+        "test_12_checkout_page_opens": "FAIL",
+        "test_13_logout_button_is_available": "FAIL",
+        "test_14_long_and_short_news_text": "ok",
+        "test_15_mobile_emulation_uses_viewport_meta": "FAIL"
+      },
+      "failures": {
+        "test_03_logo_leads_to_home": "AssertionError: False is not true : Логотип в шапке не обёрнут в ссылку на главную",
+        "test_06_mobile_viewport_has_no_horizontal_overflow": "AssertionError: Горизонтальное переполнение: scrollWidth=953, innerWidth=390",
+        "test_11_add_to_cart_leads_to_cart": "AssertionError: 500 != 302",
+        "test_12_checkout_page_opens": "AssertionError: 500 != 200",
+        "test_13_logout_button_is_available": "AssertionError: True is not false : Кнопка выхода disabled, пользователь не может разлогиниться через UI",
+        "test_15_mobile_emulation_uses_viewport_meta": "AssertionError: 0 not greater than 0 : В <head> отсутствует meta name='viewport': мобильный браузер открывает страницу в режиме увеличенного рабочего стола"
+      },
+      "skipped": {},
+      "log": "lab4/reports/ui-firefox.log"
+    },
+    "webkit": {
+      "exit_code": 1,
+      "summary": "FAILED (failures=6)",
+      "results": {
+        "test_01_home_navigation_and_hover": "ok",
+        "test_02_favicon_and_css_available": "ok",
+        "test_03_logo_leads_to_home": "FAIL",
+        "test_04_login_focus_and_profile": "ok",
+        "test_05_invalid_login_shows_error": "ok",
+        "test_06_mobile_viewport_has_no_horizontal_overflow": "FAIL",
+        "test_07_many_products_and_long_name": "ok",
+        "test_08_empty_catalog_and_news_states": "ok",
+        "test_09_contacts_pagination_search_and_sort": "ok",
+        "test_10_key_pages_have_no_console_or_same_origin_errors": "ok",
+        "test_11_add_to_cart_leads_to_cart": "FAIL",
+        "test_12_checkout_page_opens": "FAIL",
+        "test_13_logout_button_is_available": "FAIL",
+        "test_14_long_and_short_news_text": "ok",
+        "test_15_mobile_emulation_uses_viewport_meta": "FAIL"
+      },
+      "failures": {
+        "test_03_logo_leads_to_home": "AssertionError: False is not true : Логотип в шапке не обёрнут в ссылку на главную",
+        "test_06_mobile_viewport_has_no_horizontal_overflow": "AssertionError: Горизонтальное переполнение: scrollWidth=903, innerWidth=390",
+        "test_11_add_to_cart_leads_to_cart": "AssertionError: 500 != 302",
+        "test_12_checkout_page_opens": "AssertionError: 500 != 200",
+        "test_13_logout_button_is_available": "AssertionError: True is not false : Кнопка выхода disabled, пользователь не может разлогиниться через UI",
+        "test_15_mobile_emulation_uses_viewport_meta": "AssertionError: 0 not greater than 0 : В <head> отсутствует meta name='viewport': мобильный браузер открывает страницу в режиме увеличенного рабочего стола"
+      },
+      "skipped": {},
+      "log": "lab4/reports/ui-webkit.log"
+    }
+  },
+  "tests": [
+    "test_01_home_navigation_and_hover",
+    "test_02_favicon_and_css_available",
+    "test_03_logo_leads_to_home",
+    "test_04_login_focus_and_profile",
+    "test_05_invalid_login_shows_error",
+    "test_06_mobile_viewport_has_no_horizontal_overflow",
+    "test_07_many_products_and_long_name",
+    "test_08_empty_catalog_and_news_states",
+    "test_09_contacts_pagination_search_and_sort",
+    "test_10_key_pages_have_no_console_or_same_origin_errors",
+    "test_11_add_to_cart_leads_to_cart",
+    "test_12_checkout_page_opens",
+    "test_13_logout_button_is_available",
+    "test_14_long_and_short_news_text",
+    "test_15_mobile_emulation_uses_viewport_meta"
+  ]
+}

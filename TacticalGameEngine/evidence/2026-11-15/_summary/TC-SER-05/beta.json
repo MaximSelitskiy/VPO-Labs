@@ -1,0 +1,38 @@
+{
+   "available_item_types": [
+      "WEAPON",
+      "POTION"
+   ],
+   "available_unit_types": [
+      "ENEMY",
+      "FRIEND"
+   ],
+   "item_pool": [
+      {
+         "id": "59e20e03-72c2-4aa0-a8fa-fb5c08ac91e2",
+         "name": "Shield",
+         "type": "WEAPON"
+      }
+   ],
+   "map": {
+      "height": 10,
+      "id": "e70a7011-8c1a-4f85-8b51-d557155f6d5f",
+      "name": "Deafult Map",
+      "width": 10
+   },
+   "project_name": "project_moon",
+   "unit_pool": [
+      {
+         "id": "6389cbf3-bf9e-4749-9a1a-d99055d1737c",
+         "inventory": [
+            {
+               "id": "43b01354-6343-4052-95fe-ed495b26b284",
+               "name": "Sword",
+               "type": "WEAPON"
+            }
+         ],
+         "name": "Scout",
+         "type": "ENEMY"
+      }
+   ]
+}

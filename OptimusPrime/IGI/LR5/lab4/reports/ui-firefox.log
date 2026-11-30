@@ -1,0 +1,120 @@
+Found 15 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, auth, contenttypes, mainapp, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying mainapp.0001_initial... OK
+  Applying mainapp.0002_category_client_order_product_orderitem... OK
+  Applying mainapp.0003_alter_review_options_remove_review_author_and_more... OK
+  Applying mainapp.0004_employee_birth_date... OK
+  Applying mainapp.0005_storepoint... OK
+  Applying mainapp.0006_order_employee... OK
+  Applying mainapp.0007_product_image... OK
+  Applying mainapp.0008_partner_vacancy_alter_review_options_and_more... OK
+  Applying mainapp.0009_employee_full_name_employee_website... OK
+  Applying mainapp.0010_seed_employees... OK
+  Applying sessions.0001_initial... OK
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+System check identified some issues:
+
+WARNINGS:
+?: (staticfiles.W004) The directory '/home/maxich-prime/Programming/VPO/OptimusPrime/IGI/LR5/static' in the STATICFILES_DIRS setting does not exist.
+
+System check identified 1 issue (0 silenced).
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+test_01_home_navigation_and_hover (lab4.ui.tests.UiTests.test_01_home_navigation_and_hover) ... ok
+test_02_favicon_and_css_available (lab4.ui.tests.UiTests.test_02_favicon_and_css_available) ... ok
+test_03_logo_leads_to_home (lab4.ui.tests.UiTests.test_03_logo_leads_to_home) ... FAIL
+test_04_login_focus_and_profile (lab4.ui.tests.UiTests.test_04_login_focus_and_profile) ... ok
+test_05_invalid_login_shows_error (lab4.ui.tests.UiTests.test_05_invalid_login_shows_error) ... [16/Nov/2026 13:07:54,803] - Broken pipe from ('127.0.0.1', 56522)
+ok
+test_06_mobile_viewport_has_no_horizontal_overflow (lab4.ui.tests.UiTests.test_06_mobile_viewport_has_no_horizontal_overflow) ... FAIL
+test_07_many_products_and_long_name (lab4.ui.tests.UiTests.test_07_many_products_and_long_name) ... ok
+test_08_empty_catalog_and_news_states (lab4.ui.tests.UiTests.test_08_empty_catalog_and_news_states) ... ok
+test_09_contacts_pagination_search_and_sort (lab4.ui.tests.UiTests.test_09_contacts_pagination_search_and_sort) ... ok
+test_10_key_pages_have_no_console_or_same_origin_errors (lab4.ui.tests.UiTests.test_10_key_pages_have_no_console_or_same_origin_errors) ... ok
+test_11_add_to_cart_leads_to_cart (lab4.ui.tests.UiTests.test_11_add_to_cart_leads_to_cart) ... FAIL
+test_12_checkout_page_opens (lab4.ui.tests.UiTests.test_12_checkout_page_opens) ... FAIL
+test_13_logout_button_is_available (lab4.ui.tests.UiTests.test_13_logout_button_is_available) ... FAIL
+test_14_long_and_short_news_text (lab4.ui.tests.UiTests.test_14_long_and_short_news_text) ... ok
+test_15_mobile_emulation_uses_viewport_meta (lab4.ui.tests.UiTests.test_15_mobile_emulation_uses_viewport_meta) ... FAIL
+
+======================================================================
+FAIL: test_03_logo_leads_to_home (lab4.ui.tests.UiTests.test_03_logo_leads_to_home)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/maxich-prime/Programming/VPO/OptimusPrime/IGI/LR5/lab4/ui/base_test.py", line 73, in _callTestMethod
+    super()._callTestMethod(method)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+AssertionError: False is not true : Логотип в шапке не обёрнут в ссылку на главную
+
+======================================================================
+FAIL: test_06_mobile_viewport_has_no_horizontal_overflow (lab4.ui.tests.UiTests.test_06_mobile_viewport_has_no_horizontal_overflow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/maxich-prime/Programming/VPO/OptimusPrime/IGI/LR5/lab4/ui/base_test.py", line 73, in _callTestMethod
+    super()._callTestMethod(method)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+AssertionError: Горизонтальное переполнение: scrollWidth=953, innerWidth=390
+
+======================================================================
+FAIL: test_11_add_to_cart_leads_to_cart (lab4.ui.tests.UiTests.test_11_add_to_cart_leads_to_cart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/maxich-prime/Programming/VPO/OptimusPrime/IGI/LR5/lab4/ui/base_test.py", line 73, in _callTestMethod
+    super()._callTestMethod(method)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+AssertionError: 500 != 302
+
+======================================================================
+FAIL: test_12_checkout_page_opens (lab4.ui.tests.UiTests.test_12_checkout_page_opens)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/maxich-prime/Programming/VPO/OptimusPrime/IGI/LR5/lab4/ui/base_test.py", line 73, in _callTestMethod
+    super()._callTestMethod(method)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+AssertionError: 500 != 200
+
+======================================================================
+FAIL: test_13_logout_button_is_available (lab4.ui.tests.UiTests.test_13_logout_button_is_available)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/maxich-prime/Programming/VPO/OptimusPrime/IGI/LR5/lab4/ui/base_test.py", line 73, in _callTestMethod
+    super()._callTestMethod(method)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+AssertionError: True is not false : Кнопка выхода disabled, пользователь не может разлогиниться через UI
+
+======================================================================
+FAIL: test_15_mobile_emulation_uses_viewport_meta (lab4.ui.tests.UiTests.test_15_mobile_emulation_uses_viewport_meta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/maxich-prime/Programming/VPO/OptimusPrime/IGI/LR5/lab4/ui/base_test.py", line 73, in _callTestMethod
+    super()._callTestMethod(method)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+AssertionError: 0 not greater than 0 : В <head> отсутствует meta name='viewport': мобильный браузер открывает страницу в режиме увеличенного рабочего стола
+
+----------------------------------------------------------------------
+Ran 15 tests in 35.268s
+
+FAILED (failures=6)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

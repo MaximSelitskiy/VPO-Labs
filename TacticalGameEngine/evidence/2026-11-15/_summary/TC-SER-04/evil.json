@@ -1,0 +1,17 @@
+{
+   "available_item_types": [
+      "WEAPON",
+      "POTION"
+   ],
+   "available_unit_types": [
+      "ENEMY",
+      "FRIEND"
+   ],
+   "map": {
+      "height": 10,
+      "id": "5e92be98-b422-4d32-80be-251f16a1719c",
+      "name": "Deafult Map",
+      "width": 10
+   },
+   "project_name": "project_moon"
+}

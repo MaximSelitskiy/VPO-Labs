@@ -1,0 +1,76 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+{% block title %}О компании{% endblock %}
+
+{% block content %}
+<article id="top">
+    <header>
+        <h1>О нашей компании</h1>
+        <p>Мы — <dfn>OptimusDelivery</dfn> (<abbr title="Оптимальная Служба Доставки">ОСД</abbr>), ведущий сервис логистики.</p>
+    </header>
+
+    <nav aria-label="Оглавление страницы">
+        <h2>Содержание</h2>
+        <ul>
+            <li><a href="#anthem" accesskey="t" tabindex="1">Наш гимн</a></li>
+            <li><a href="#api-integration">Интеграция с сервисом</a></li>
+            <li><a href="#contacts-info">Наши контакты и документы</a></li>
+        </ul>
+
+        <section>
+            <h3>Как мы работаем:</h3>
+            <ol>
+                <li>Выбираете товары в каталоге</li>
+                <li>Оформляете заказ в корзине</li>
+                <li>Курьер доставляет посылку</li>
+            </ol>
+        </section>
+    </nav>
+
+    <hr>
+
+    <section id="anthem">
+        <h2>Наш гимн</h2>
+        <p>
+            Быст<wbr>ро<wbr>дос<wbr>тав<wbr>ля<wbr>ем мы продукты,<br>
+            Свежие овощи и даже фрукты.<br>
+            Сквозь снега и сквозь дожди,<br>
+            Свой заказ ско<wbr>ре<wbr>е жди!
+        </p>
+        <footer>
+            <p><a href="#top">↑ Вернуться наверх</a></p>
+        </footer>
+    </section>
+
+    <hr>
+
+    <section id="api-integration">
+        <h2>Интеграция с сервисом</h2>
+        <pre><code>import optimus_delivery
+
+client = optimus_delivery.Client(api_key="your_api_key")
+response = client.create_order(product_id=7, amount=1)
+print(response.status)</code></pre>
+        <footer>
+            <p><a href="#top">↑ Вернуться наверх</a></p>
+        </footer>
+    </section>
+
+    <hr>
+
+    <section id="contacts-info">
+        <h2>Наши контакты и документы</h2>
+        <address>
+            <ul>
+                <li><b>Документация:</b> <a href="{% url 'certificate' %}">Сертификат качества</a></li>
+                <li><b>Почта:</b> <a href="mailto:support@optimusdelivery.com">support@optimusdelivery.com</a></li>
+                <li><b>Телефон:</b> <a href="tel:+375290000000">+375 (29) 000-00-00</a></li>
+                <li><b>Наши партнеры:</b> <a href="https://www.bsuir.by/" target="_blank" rel="noopener">БГУИР</a></li>
+            </ul>
+        </address>
+        <footer>
+            <p><a href="#top">↑ Вернуться наверх</a></p>
+        </footer>
+    </section>
+</article>
+{% endblock %}

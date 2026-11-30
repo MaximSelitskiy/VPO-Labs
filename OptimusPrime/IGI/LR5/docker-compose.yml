@@ -1,0 +1,13 @@
+services:
+  web:
+    image: octahobka/optimus-prime-web:latest  
+    container_name: django_core_app
+    restart: always
+    ports:
+      - "8000:10000"
+    environment:
+      - ALLOWED_HOSTS=*
+      - CSRF_TRUSTED_ORIGINS=https://*.loca.lt,http://localhost:8000,http://127.0.0.1:8000
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - .:/app

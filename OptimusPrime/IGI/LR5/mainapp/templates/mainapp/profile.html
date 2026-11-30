@@ -1,0 +1,40 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}Личный кабинет - FoodDelivery{% endblock %}
+
+{% block content %}
+<section>
+    <h1>Личный кабинет</h1>
+    <p>Добро пожаловать, <strong>{{ user.username }}</strong>!</p>
+    
+    {% if user.is_superuser %}
+        <p><strong>[Статус: Администратор сайта]</strong></p>
+    {% else %}
+        <p><strong>[Статус: Клиент службы доставки]</strong></p>
+    {% endif %}
+
+    <fieldset>
+        <legend><b>Ваши данные:</b></legend>
+        <ul>
+            <li><b>Имя пользователя:</b> {{ user.username }}</li>
+            <li><b>Адрес эл. почты:</b> {{ user.email|default:"не указан" }}</li>
+            <li><b>ФИО:</b> {{ client.fio|default:"Имя не указано" }}</li>
+            <li><b>Номер телефона:</b> {{ client.phone|default:"Нет телефона" }}</li>
+            <li><b>Дата регистрации:</b> {{ user.date_joined|date:"d.m.Y H:i" }}</li>
+        </ul>
+    </fieldset>
+
+    {% if user.is_superuser %}
+        <hr>
+        <aside>
+            <h2>Панель управления администратора:</h2>
+            <ul>
+                <li><a href="/admin/mainapp/product/add/" target="_blank">Добавить товар в базу данных</a></li>
+                <li><a href="/admin/mainapp/article/add/" target="_blank">Написать новость на сайт</a></li>
+                <li><a href="{% url 'stats' %}">Посмотреть аналитику и данные API</a></li>
+                <li><a href="/admin/" target="_blank">Перейти в полную панель Django Admin</a></li>
+            </ul>
+        </aside>
+    {% endif %}
+</section>
+{% endblock %}

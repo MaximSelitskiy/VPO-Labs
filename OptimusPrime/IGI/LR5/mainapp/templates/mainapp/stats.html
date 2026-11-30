@@ -1,0 +1,68 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}Панель аналитики - FoodDelivery{% endblock %}
+
+{% block content %}
+<article>
+    <header>
+        <h1>Панель бизнес-аналитики</h1>
+        <p>Экономические показатели службы доставки еды (Вариант 25)</p>
+    </header>
+    <hr>
+
+    <section>
+        <h2>Данные внешних API:</h2>
+        <ul>
+            <li>Курс НБ РБ (USD): <strong>{{ rate }} BYN</strong></li>
+            <li>Погода для логистики: <strong>{{ weather }}</strong></li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Экономические показатели:</h2>
+        <ul>
+            <li>Общая выручка: <strong>{{ total_sales }} руб.</strong></li>
+            <li>Средний чек заказа: <strong>{{ avg_order|floatformat:2 }} руб.</strong></li>
+            <li>Медианный чек: <strong>{{ median_order|floatformat:2 }} руб.</strong></li>
+            <li>Самый продаваемый товар: <strong>{% if popular_product %}{{ popular_product.product__name }}{% else %}Нет данных{% endif %}</strong></li>
+        </ul>
+    </section>
+    <hr>
+
+    <section>
+        <h2>Визуализация бизнес-метрик (Matplotlib):</h2>
+        <figure>
+            <img src="{{ chart_products }}" alt="График популярности товаров">
+            <img src="{{ chart_orders }}" alt="График стоимости чеков">
+        </figure>
+    </section>
+    <hr>
+
+    <section>
+        <h2>Реестр номенклатуры блюд:</h2>
+        <table>
+            <caption>Актуальный перечень товаров и цен</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Название продукта</th>
+                    <th scope="col">Стоимость</th>
+                    <th scope="col">Ед. измерения</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td><strong>{{ product.price }} руб.</strong></td>
+                    <td>{{ product.unit|default:"шт." }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">Товары отсутствуют в базе данных.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</article>
+{% endblock %}

@@ -1,0 +1,131 @@
+===== /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/runtime/game-engine.cpp
+41 warnings generated.
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/runtime/../models/map.h:25:25: warning: 2 adjacent parameters of 'Map' of similar type ('short') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   25 |                 Map(std::string name, short width, short height)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/runtime/../models/map.h:25:31: note: the first parameter in the range is 'width'
+   25 |                 Map(std::string name, short width, short height)
+      |                                             ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/runtime/../models/map.h:25:44: note: the last parameter in the range is 'height'
+   25 |                 Map(std::string name, short width, short height)
+      |                                                          ^~~~~~
+Suppressed 40 warnings (40 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+===== /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/utils/id-generator.cpp
+49 warnings generated.
+Suppressed 49 warnings (49 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+===== /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.cpp
+[1/1] (1/2) Processing file /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.cpp.
+76 warnings generated.
+[1/1] (2/2) Processing file /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/json_project_repository.cpp.
+152 warnings generated.
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/../../core/interfaces/../models/map.h:25:25: warning: 2 adjacent parameters of 'Map' of similar type ('short') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   25 |                 Map(std::string name, short width, short height)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/../../core/interfaces/../models/map.h:25:31: note: the first parameter in the range is 'width'
+   25 |                 Map(std::string name, short width, short height)
+      |                                             ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/infrastcructure/persistance/../../core/interfaces/../models/map.h:25:44: note: the last parameter in the range is 'height'
+   25 |                 Map(std::string name, short width, short height)
+      |                                                          ^~~~~~
+Suppressed 172 warnings (150 in non-user code, 22 NOLINT).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+===== /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/state-manager.cpp
+[1/1] (1/2) Processing file /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/state-manager.cpp.
+49 warnings generated.
+[1/1] (2/2) Processing file /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/state-manager.cpp.
+98 warnings generated.
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/../../../core/models/map.h:25:25: warning: 2 adjacent parameters of 'Map' of similar type ('short') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   25 |                 Map(std::string name, short width, short height)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/../../../core/models/map.h:25:31: note: the first parameter in the range is 'width'
+   25 |                 Map(std::string name, short width, short height)
+      |                                             ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/shared/../editor/actions/../../../core/models/map.h:25:44: note: the last parameter in the range is 'height'
+   25 |                 Map(std::string name, short width, short height)
+      |                                                          ^~~~~~
+Suppressed 96 warnings (96 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+===== /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/menu-components.cpp
+[1/1] (1/2) Processing file /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/menu-components.cpp.
+47 warnings generated.
+[1/1] (2/2) Processing file /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/menu-components.cpp.
+94 warnings generated.
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/../../core/models/map.h:25:25: warning: 2 adjacent parameters of 'Map' of similar type ('short') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   25 |                 Map(std::string name, short width, short height)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/../../core/models/map.h:25:31: note: the first parameter in the range is 'width'
+   25 |                 Map(std::string name, short width, short height)
+      |                                             ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/editor/../../core/models/map.h:25:44: note: the last parameter in the range is 'height'
+   25 |                 Map(std::string name, short width, short height)
+      |                                                          ^~~~~~
+Suppressed 92 warnings (92 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+===== /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/game-terminal-presenter.cpp
+[1/1] (1/2) Processing file /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/game-terminal-presenter.cpp.
+47 warnings generated.
+[1/1] (2/2) Processing file /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/game-terminal-presenter.cpp.
+94 warnings generated.
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/../../core/models/map.h:25:25: warning: 2 adjacent parameters of 'Map' of similar type ('short') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   25 |                 Map(std::string name, short width, short height)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/../../core/models/map.h:25:31: note: the first parameter in the range is 'width'
+   25 |                 Map(std::string name, short width, short height)
+      |                                             ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/adapters/runtime_ui/../../core/models/map.h:25:44: note: the last parameter in the range is 'height'
+   25 |                 Map(std::string name, short width, short height)
+      |                                                          ^~~~~~
+Suppressed 92 warnings (92 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+===== /home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/TacticalGameEngine.cpp
+77 warnings generated.
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/map.h:25:25: warning: 2 adjacent parameters of 'Map' of similar type ('short') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   25 |                 Map(std::string name, short width, short height)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/map.h:25:31: note: the first parameter in the range is 'width'
+   25 |                 Map(std::string name, short width, short height)
+      |                                             ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/map.h:25:44: note: the last parameter in the range is 'height'
+   25 |                 Map(std::string name, short width, short height)
+      |                                                          ^~~~~~
+Suppressed 87 warnings (76 in non-user code, 11 NOLINT).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+===== /home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp
+82 warnings generated.
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/map.h:25:25: warning: 2 adjacent parameters of 'Map' of similar type ('short') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   25 |                 Map(std::string name, short width, short height)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/map.h:25:31: note: the first parameter in the range is 'width'
+   25 |                 Map(std::string name, short width, short height)
+      |                                             ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/TacticalGameEngine/src/core/models/map.h:25:44: note: the last parameter in the range is 'height'
+   25 |                 Map(std::string name, short width, short height)
+      |                                                          ^~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:52:32: warning: 3 adjacent parameters of 'Session' of similar type ('int') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   52 |                 int map_width, int map_height, int units, int items, int world_units)
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:52:36: note: the first parameter in the range is 'map_height'
+   52 |                 int map_width, int map_height, int units, int items, int world_units)
+      |                                    ^~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:52:63: note: the last parameter in the range is 'items'
+   52 |                 int map_width, int map_height, int units, int items, int world_units)
+      |                                                               ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:122:54: warning: 2 adjacent parameters of 'placeNextFreeCell' of convertible types are easily swapped by mistake [bugprone-easily-swappable-parameters]
+  122 |     bool placeNextFreeCell(Models::Project &project, std::size_t &cursor, int &out_x, int &out_y)
+      |                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:122:67: note: the first parameter in the range is 'cursor'
+  122 |     bool placeNextFreeCell(Models::Project &project, std::size_t &cursor, int &out_x, int &out_y)
+      |                                                                   ^~~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:122:80: note: the last parameter in the range is 'out_x'
+  122 |     bool placeNextFreeCell(Models::Project &project, std::size_t &cursor, int &out_x, int &out_y)
+      |                                                                                ^~~~~
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:122:54: note: 
+  122 |     bool placeNextFreeCell(Models::Project &project, std::size_t &cursor, int &out_x, int &out_y)
+      |                                                      ^
+/home/maxich-prime/Programming/VPO/TacticalGameEngine/lab5/loadtest/session_server.cpp:122:75: note: 'std::size_t &' and 'int &' may be implicitly converted: 'std::size_t &' (as 'unsigned long') -> 'int &' (as 'int'), 'int &' (as 'int') -> 'std::size_t &' (as 'unsigned long')
+  122 |     bool placeNextFreeCell(Models::Project &project, std::size_t &cursor, int &out_x, int &out_y)
+      |                                                                           ^
+Suppressed 90 warnings (79 in non-user code, 11 NOLINT).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.

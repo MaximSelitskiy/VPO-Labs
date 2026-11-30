@@ -1,0 +1,61 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title %}Новости и публикации - FoodDelivery{% endblock %}
+
+{% block content %}
+<section>
+    <header>
+        <h1>Новости сервиса</h1>
+        <p>Обновления ассортимента, полезные статьи и изменения в режиме работы доставки.</p>
+    </header>
+    <hr>
+
+    {% if user.is_staff or user.is_superuser %}
+    <nav aria-label="Управление новостями">
+        <p>
+            <a href="{% url 'article_create' %}"><b>[+] Добавить новую новость</b></a>
+        </p>
+    </nav>
+    <hr>
+    {% endif %}
+
+    <section>
+        <h2>Список публикаций</h2>
+        {% if articles %}
+            {% for article in articles %}
+            <article>
+                <header>
+                    <h3>{{ article.title }}</h3>
+                    <p>
+                        <small>Опубликовано: <time datetime="{{ article.created_at|date:'Y-m-d\TH:i' }}">{{ article.created_at|date:"d.m.Y H:i" }}</time></small>
+                    </p>
+                </header>
+
+                {% if article.image %}
+                <figure>
+                    <img src="{{ article.image.url }}" alt="{{ article.title }}">
+                </figure>
+                {% endif %}
+                
+                <section>
+                    <p><b>Краткое содержание:</b> {{ article.summary }}</p>
+                </section>
+
+                <footer>
+                    <a href="{% url 'article_detail' article.id %}">
+                        <button type="button"><b>Читать далее →</b></button>
+                    </a>
+                </footer>
+            </article>
+            <br>
+            {% endfor %}
+        {% else %}
+            <p>Новостей пока нет. Зайдите позже!</p>
+        {% endif %}
+    </section>
+
+    <nav>
+        <p><a href="{% url 'home' %}">← Вернуться на главную</a></p>
+    </nav>
+</section>
+{% endblock %}

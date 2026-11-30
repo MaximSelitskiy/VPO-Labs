@@ -1,0 +1,26 @@
+# Local build and runtime output
+TacticalGameEngine/build/
+TacticalGameEngine/build-coverage/
+TacticalGameEngine/lab5/.venv/
+TacticalGameEngine/lab5/build/
+OptimusPrime/venv/
+
+# Python caches and metadata
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Generated load-test session workspaces (keep stage JSON, stats, system.csv)
+TacticalGameEngine/lab5/results/*/sessions/
+
+# Local runtime logs (lab4 report logs are evidence and stay tracked)
+OptimusPrime/IGI/LR5/delivery_debug.log
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
