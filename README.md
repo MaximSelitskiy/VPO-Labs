@@ -80,7 +80,7 @@ cd OptimusPrime/IGI/LR5
 
 Далее — по шагам в [`lab4/README.md`](OptimusPrime/IGI/LR5/lab4/README.md) и [`lab4/demo_guide.md`](OptimusPrime/IGI/LR5/lab4/demo_guide.md).
 
-## 5. Что показывать на защите
+## 5. Содержимое
 
 - **ЛР3:** `TacticalGameEngine/docs/test_plan.md`, `checklist.md`, `test_cases.md`, `execution_results.md`, `TacticalGameEngine/evidence/2026-11-15/`.
 - **ЛР4:** `OptimusPrime/IGI/LR5/lab4/REPORT.md`, `reports/ui-matrix.md`, `reports/security-report.md`, `postman/collection.json`, скриншоты в `lab4/screenshots/`.

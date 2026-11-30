@@ -68,21 +68,3 @@ cd /path/to/clean/workdir
 ```bash
 python3 evidence/2026-11-15/tools/terminal_capture.py  # библиотека для запуска PTY
 ```
-
-## Как снять «живой» скриншот
-
-PNG в этом каталоге — рендеры реального PTY-вывода, а не снимки окна терминала. Чтобы получить системный скриншот:
-
-1. Откройте терминал ровно `80×24` (например, `xterm -geometry 80x24` или окно терминала с таким размером).
-2. Запустите приложение из чистого каталога:
-   ```bash
-   mkdir -p /tmp/tge-manual && cd /tmp/tge-manual
-   /path/to/TacticalGameEngine/build/TacticalGameEngine/TacticalGameEngine
-   ```
-3. Повторите шаги из `evidence/2026-11-15/<TC-ID>/result.md`.
-4. Сделайте снимок окна терминала (Print Screen / `gnome-screenshot` / `flameshot`) или запись экрана.
-5. Для дефекта `ISSUE-001` дополнительно снимите `ps -o pid,stat,pcpu,etime,cmd -p <PID>` — процесс остаётся живым после `Exit App`.
-6. Для path traversal (`ISSUE-009`) снимите `find . -maxdepth 2 -name 'evil.json' -ls` — файл появляется вне `saves/`.
-7. Для runtime (`ISSUE-002`) разместите юнитов в `(2,3)` и `(10,10)` и снимите экран `Run Simulation`: HUD покажет обе координаты, на сетке будут видны не все юниты.
-
-Снимки можно сохранить рядом с соответствующим `result.md`; имена произвольные, например `manual-exit.png`.
